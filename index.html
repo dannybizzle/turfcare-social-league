@@ -21,7 +21,7 @@ body:not(.display-mode) details.meetup-tools>summary:focus-visible{outline:3px s
 /* Version 3: player profiles, score entry, lunchroom screen */
 .score-panel{margin-top:18px}.score-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,1.25fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border-bottom:0}.score-row select{width:100%}.player-link{background:transparent;color:var(--green2);padding:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:700}.player-link:hover{color:#101e18}.match-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fff}.match-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.match-sports{font-size:.86rem;color:var(--muted);margin:7px 0}.match-result{font-weight:700;color:var(--green)}.tag{display:inline-block;border-radius:20px;background:#edf2e9;color:var(--green);padding:4px 10px;font-size:.75rem;font-weight:700}.warning{background:#f5e7cf;color:#76521a}.player-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat-tile{background:#eef3eb;border-radius:12px;padding:15px;text-align:center}.stat-tile strong{font-size:1.35rem;display:block;color:var(--green)}.player-tools{margin-top:18px}.display-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--green);color:#fff;border-radius:9px;padding:11px 16px;font-weight:800}.display-link:hover{background:var(--green2)}.lb-screen{display:none}.lb-screen.visible{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#102a23;color:#f5f3e9;padding:clamp(20px,3.2vw,60px);gap:2.5vh}.lb-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.lb-logo{font-size:clamp(16px,2vw,32px);font-weight:900;letter-spacing:.14em;text-transform:uppercase}.lb-sub{color:#c8d98b;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(11px,1.1vw,20px)}.lb-slide{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0}.lb-title{font-size:clamp(30px,4.8vw,84px);line-height:1.02;margin:0 0 3vh}.lb-row{display:grid;grid-template-columns:70px 1fr auto;gap:2vw;align-items:center;border-bottom:1px solid #ffffff2a;padding:1.6vh 0;font-size:clamp(20px,3vw,52px);font-weight:800}.lb-rank{color:#d7b56d}.lb-kpi{color:#c8d98b}.lb-match{border:1px solid #ffffff3a;border-radius:20px;padding:2vh 3vw;margin:1vh 0;display:flex;flex-direction:column;gap:.5vh}.lb-match-main{font-size:clamp(19px,2.7vw,44px);font-weight:800}.lb-match-sub{font-size:clamp(13px,1.45vw,25px);color:#c8d98b}.lb-bigclock{font-size:clamp(55px,12vw,200px);font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:900;line-height:1.1;color:#c8d98b;text-align:center}.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#d0e2d6;font-size:clamp(12px,1.2vw,21px)}.lb-pips{display:flex;gap:10px}.lb-pips span{width:12px;height:12px;border-radius:50%;background:#5c786a}.lb-pips span.on{background:#c8d98b}body.display-mode{background:#102a23;overflow:hidden}body.display-mode>header,body.display-mode>main,body.display-mode>#password-setup{display:none!important}body.display-mode .lb-screen{display:flex}.tool-status{min-height:24px}@media(max-width:760px){.score-row{grid-template-columns:1fr}.player-stats{grid-template-columns:repeat(2,1fr)}.lb-row{grid-template-columns:34px 1fr auto}}
 
-.weekly-list{display:grid;gap:10px}.weekly-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8faf6}.weekly-row strong{color:var(--green)}.weekly-row .notice{margin:1px 0}.weekly-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.weekly-actions button{white-space:nowrap}.weekly-off{background:#fff0ec;border-color:#e8baaf}.week-closed{background:#f1f1ef}.freebie{background:#f4e8cb;color:#674b0f}.bye-note{font-weight:700;color:var(--green2)}.admin-week-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-week-grid .panel{background:#f8faf6}.admin-week-list{max-height:400px;overflow:auto}.admin-week-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;padding:10px;border-bottom:1px solid var(--line)}.audit-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}.forfeit-choice{max-width:430px}.admin-note{font-size:.84rem;color:var(--muted)}@media(max-width:760px){.weekly-row,.admin-week-line{align-items:flex-start;flex-direction:column}.admin-week-grid{grid-template-columns:1fr}}
+.weekly-list{display:grid;gap:10px}.weekly-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8faf6}.weekly-row strong{color:var(--green)}.weekly-row .notice{margin:1px 0}.weekly-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.weekly-actions button{white-space:nowrap}.weekly-off{background:#fff0ec;border-color:#e8baaf}.week-closed{background:#f1f1ef}.bye-note{font-weight:700;color:var(--green2)}.admin-week-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-week-grid .panel{background:#f8faf6}.admin-week-list{max-height:400px;overflow:auto}.admin-week-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;padding:10px;border-bottom:1px solid var(--line)}.audit-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}.forfeit-choice{max-width:430px}.admin-note{font-size:.84rem;color:var(--muted)}@media(max-width:760px){.weekly-row,.admin-week-line{align-items:flex-start;flex-direction:column}.admin-week-grid{grid-template-columns:1fr}}
 
 /* Lunchroom display redesign — 16:9 TV-first dashboard */
 body.display-mode{background:#081e18;overflow:hidden}
@@ -2000,7 +2000,7 @@ body:not(.display-mode) #tsg-public-approval-notice span{font-size:.96rem}
 }
 </style>
 
-<style>#admin-category-scheduling,#forfeit-panel,#deadline-section,#tsg-potential-schedule,.tsg-live-projection,[style-hidden]{display:none!important}</style><style>
+<style>#admin-category-scheduling,#deadline-section,#tsg-potential-schedule,.tsg-live-projection,[style-hidden]{display:none!important}</style><style>
 #matchups{min-width:0}
 #matchups .draw-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 22px}
 #matchups .draw-card,#matchups .draw-wait{min-width:0;padding:17px;border:1px solid #c5d4c9;border-radius:14px;background:#f5f8f3;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -2549,14 +2549,6 @@ body.display-mode .lb-tv-side-head{color:#efd095;letter-spacing:.095em}
  <div class="panel tsg-v59f-calendar-panel"><h4>Recent schedule changes</h4><div id="schedule-change-log" class="admin-week-list"></div></div>
 </div>
 </section>
-<section class="panel score-panel" id="forfeit-panel">
-<h3>🏅 Resolve missed matchups</h3>
-<p class="muted">Every unresolved matchup receives a seven-day grace window. Wait until the extended deadline has passed before awarding a Freebie or double forfeit. Players can submit all three sport results during the grace window. Finalized forfeits are not automatically reopened.</p>
-<label for="forfeit-matchup">Matchup to resolve</label><select id="forfeit-matchup"></select>
-<label for="forfeit-resolution">Decision</label><select id="forfeit-resolution" class="forfeit-choice"></select>
-<button id="resolve-forfeit" type="button" style="margin-top:12px">Record decision</button>
-<div id="forfeit-message" class="notice" role="status"></div>
-</section>
 <section class="panel score-panel"><h3>Correct a matchup result</h3><p class="muted">Admin only. Select a published matchup, choose the winners of its three assigned sports, and save the corrected result. All changes replace the previous result.</p><label for="correction-matchup">Choose matchup</label><select id="correction-matchup"></select><div id="correction-games"></div><button id="save-correction" type="button" style="margin-top:12px">Save corrected result</button><div id="correction-message" class="notice" role="status"></div></section>
 <section id="schedule-preview-panel" class="panel hidden" style="margin-top:16px"><h3>Schedule preview</h3><div id="schedule-preview" class="preview"></div><div class="notice" id="schedule-summary"></div><button id="publish-schedule" class="hidden" disabled>Automatic publishing only</button> <button id="cancel-preview" class="secondary">Discard preview</button><div id="admin-message" role="status"></div></section>
 </section>
@@ -2662,11 +2654,26 @@ const playerName=id=>profiles.find(p=>p.id===id)?.display_name||'Unknown player'
 const playerLink=id=>`<button type="button" class="player-link" data-profile-id="${esc(id)}">${esc(playerName(id))}</button>`;
 const matchupGames=m=>games.filter(g=>g.matchup_id===m.id);
 function seasonWeekStarts(m){const s=seasons.find(s=>s.id===m.season_id);if(!s)return null;const d=new Date(s.starts_on+'T00:00:00');d.setDate(d.getDate()+(m.week_number-1)*7);return d;}
-function countsInStandings(m){return m.status==='completed'||m.status==='played_ahead';}
+function countsInStandings(m){return (m.resolution??'normal')==='normal'&&(m.status==='completed'||m.status==='played_ahead');}
+function rankedResult(m){return countsInStandings(m)||m.resolution==='double_forfeit';}
 function matchupScore(m){const gs=matchupGames(m);return {a:gs.filter(g=>g.winner_id===m.player1_id).length,b:gs.filter(g=>g.winner_id===m.player2_id).length};}
-function leaderboard(){return profiles.map(p=>{const mine=matchups.filter(m=>(countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit')&&(m.player1_id===p.id||m.player2_id===p.id));let wins=0,losses=0,gameWins=0,freebies=0;mine.forEach(m=>{if(m.resolution==='freebie'){if(m.forfeit_winner_id===p.id){wins++;freebies++;}else losses++;return;}if(m.resolution==='double_forfeit'){losses++;return;}const gs=matchupGames(m),a=gs.filter(g=>g.winner_id===m.player1_id).length,b=gs.filter(g=>g.winner_id===m.player2_id).length;gameWins+=gs.filter(g=>g.winner_id===p.id).length;if((m.player1_id===p.id&&a>b)||(m.player2_id===p.id&&b>a))wins++;else if(a!==b)losses++;});return {...p,wins,losses,gameWins,freebies};}).sort((a,b)=>b.wins-a.wins||b.gameWins-a.gameWins||a.display_name.localeCompare(b.display_name));}
-function renderStandings(){const rows=leaderboard();$('standings').innerHTML=rows.length?`<div class="table-scroll"><table><thead><tr><th>#</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="num">Game wins</th><th class="num">Freebies</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td>${i+1}</td><td>${playerLink(p.id)}</td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="num">${p.gameWins}</td><td class="num">${p.freebies}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Players will appear here once they have registered.</div>';}
-function matchStatus(m){if(m.resolution==='freebie')return `Freebie win — ${playerName(m.forfeit_winner_id)}`;if(m.resolution==='double_forfeit')return 'Double forfeit';if(m.status==='played_ahead'&&!countsInStandings(m))return 'Played ahead · counts in week '+m.week_number;if(countsInStandings(m))return 'Completed';return m.status==='scheduled'?'Scheduled':m.status==='missed'?'Awaiting admin decision':m.status;}
+function rankMatchups(rows){
+ const results=rows.filter(rankedResult);
+ return profiles.map(p=>{
+  let wins=0,losses=0,gameWins=0;
+  for(const m of results){
+   if(m.player1_id!==p.id&&m.player2_id!==p.id)continue;
+   if(m.resolution==='double_forfeit'){losses++;continue;}
+   const {a,b}=matchupScore(m);
+   gameWins+=m.player1_id===p.id?a:b;
+   if(a!==b){if((a>b?m.player1_id:m.player2_id)===p.id)wins++;else losses++;}
+  }
+  return {...p,wins,losses,gameWins};
+ }).sort((a,b)=>b.wins-a.wins||b.gameWins-a.gameWins||a.display_name.localeCompare(b.display_name));
+}
+function leaderboard(){return rankMatchups(matchups);}
+function renderStandings(){const rows=leaderboard();$('standings').innerHTML=rows.length?`<div class="table-scroll"><table><thead><tr><th>#</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="num">Game wins</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td>${i+1}</td><td>${playerLink(p.id)}</td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Players will appear here once they have registered.</div>';}
+function matchStatus(m){if(m.resolution==='freebie')return 'Unscored';if(m.resolution==='double_forfeit')return 'Double forfeit';if(m.status==='played_ahead'&&!countsInStandings(m))return 'Played ahead · counts in week '+m.week_number;if(countsInStandings(m))return 'Completed';return m.status==='scheduled'?'Scheduled':m.status==='missed'?'Awaiting admin decision':m.status;}
 /* V60: Automatic read-only registration preview; not part of official scheduling. */
 function tsgRegistrationSeason(){
  const today=calDate(new Date());
@@ -2750,7 +2757,7 @@ function tsgTVOfficialPages(){
 function tsgTVOfficialRows(items){
  return `<div class="tsg-potential-week">${items.map(m=>{
    const assigned=matchupGames(m);
-   const result=countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit';
+   const result=rankedResult(m);
    const state=result?matchStatus(m):m.status==='played_ahead'?'Played ahead':appointmentFor(m.id)?.confirmed_at?'Confirmed · '+(meetupInputDate(appointmentFor(m.id).starts_at)||'playing day set'):appointmentFor(m.id)?.starts_at?'Day proposed · Awaiting confirmation':'Day not confirmed';
    const score=result&&m.resolution==='normal'?` · ${matchupScore(m).a}–${matchupScore(m).b}`:'';
    return `<div class="tsg-potential-fixture"><div class="tsg-potential-pair"><span class="tsg-preview-player-name">${esc(playerName(m.player1_id))}</span><b>VS</b><span class="tsg-preview-player-name">${esc(playerName(m.player2_id))}</span></div><div class="tsg-potential-sports"><small>ASSIGNED SPORTS</small><div>${assigned.length?assigned.map(g=>`<span>${sportIcon[g.discipline]||'🏆'} ${esc(g.discipline)}</span>`).join(''):'<span>Awaiting sport assignments</span>'}</div></div><div class="tsg-tv-official-status">${esc(state+score)}</div></div>`;
@@ -2926,7 +2933,7 @@ $('matchups').addEventListener('click',e=>{
 
 function renderProfile(){if(!selectedProfileId)return;const p=profiles.find(p=>p.id===selectedProfileId);if(!p){$('profile-content').textContent='Player is no longer registered.';return;}
   const mine=matchups.filter(m=>countsInStandings(m)&&(m.player1_id===p.id||m.player2_id===p.id));const stats=SPORTS.map(s=>{const gs=mine.flatMap(m=>matchupGames(m)).filter(g=>g.discipline===s);return {sport:s,w:gs.filter(g=>g.winner_id===p.id).length,l:gs.filter(g=>g.winner_id&&g.winner_id!==p.id).length};});
-  const row=leaderboard().find(x=>x.id===p.id);$('profile-content').innerHTML=`<h3>${esc(p.display_name)}</h3><p class="muted">${row.wins} matchup wins (${row.freebies} freebies) · ${row.losses} losses · ${row.gameWins} game wins</p><div class="player-stats">${stats.map(st=>`<div class="stat-tile"><div>${sportIcon[st.sport]} ${esc(st.sport)}</div><strong>${st.w}–${st.l}</strong><small>Wins – losses</small></div>`).join('')}</div>`;}
+  const row=leaderboard().find(x=>x.id===p.id);$('profile-content').innerHTML=`<h3>${esc(p.display_name)}</h3><p class="muted">${row.wins} matchup wins · ${row.losses} losses · ${row.gameWins} game wins</p><div class="player-stats">${stats.map(st=>`<div class="stat-tile"><div>${sportIcon[st.sport]} ${esc(st.sport)}</div><strong>${st.w}–${st.l}</strong><small>Wins – losses</small></div>`).join('')}</div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-profile-id]');if(!b)return;selectedProfileId=b.dataset.profileId;renderProfile();$('profile-panel').scrollIntoView({behavior:'smooth',block:'center'});});
 function renderCountdown(){return;
   if(countdownInterval){clearInterval(countdownInterval);countdownInterval=null;}
@@ -2953,7 +2960,7 @@ function updateV59Overview(){
    [...seasons].sort((a,b)=>b.starts_on.localeCompare(a.starts_on))[0];
  if(!season){box.innerHTML='<p class="muted">No season has been created yet.</p>';return;}
  const seasonMatches=matchups.filter(m=>m.season_id===season.id);
- const completed=seasonMatches.filter(m=>['completed','played_ahead'].includes(m.status)).length;
+ const completed=seasonMatches.filter(countsInStandings).length;
  const upcoming=seasonMatches.filter(m=>m.status==='scheduled').length;
  const registration=season.registration_opens_on&&season.registration_closes_on?
    `${season.registration_opens_on} – ${season.registration_closes_on}`:'Closed (not configured)';
@@ -3065,7 +3072,7 @@ $('tsg-report-form').addEventListener('submit',async e=>{
 
 let graceWindows={};
 async function loadPublic(){
- const [p,m,g,s,u,b,meet,grace]=await Promise.all([client.from('profiles').select('id,display_name,role,is_player,is_owner,is_approved'),client.from('matchups').select('id,season_id,week_number,player1_id,player2_id,deadline,status,submitted_by,submitted_at,resolution,forfeit_winner_id,resolved_at,retired_at'),client.from('games').select('id,matchup_id,discipline,winner_id'),client.from('seasons').select('id,name,starts_on,ends_on,status,registration_opens_on,registration_closes_on,draw_opt_in'),client.from('league_weekly_unavailability').select('season_id,week_number,player_id'),client.from('league_blackout_weeks').select('season_id,week_number,reason'),client.from('league_matchup_meetups').select('matchup_id,starts_at,proposed_by,confirmed_by,confirmed_at'),client.from('league_matchup_grace').select('matchup_id,original_deadline,grace_deadline')]);
+ const [p,m,g,s,u,b,meet,grace]=await Promise.all([client.from('profiles').select('id,display_name,role,is_player,is_owner,is_approved'),client.from('matchups').select('id,season_id,week_number,player1_id,player2_id,deadline,status,submitted_by,submitted_at,resolution,resolved_at,retired_at'),client.from('games').select('id,matchup_id,discipline,winner_id'),client.from('seasons').select('id,name,starts_on,ends_on,status,registration_opens_on,registration_closes_on,draw_opt_in'),client.from('league_weekly_unavailability').select('season_id,week_number,player_id'),client.from('league_blackout_weeks').select('season_id,week_number,reason'),client.from('league_matchup_meetups').select('matchup_id,starts_at,proposed_by,confirmed_by,confirmed_at'),client.from('league_matchup_grace').select('matchup_id,original_deadline,grace_deadline')]);
  for(const r of [p,m,g,s,b])if(r.error)throw r.error;
  graceWindows=Object.fromEntries((grace.error?[]:grace.data||[]).map(x=>[x.matchup_id,x]));if(grace.error&&grace.error.code!=='42P01')console.warn('Grace period status:',grace.error.message);
  profiles=p.data||[];matchups=(m.data||[]).filter(x=>!x.retired_at);games=g.data||[];seasons=s.data||[];if(typeof window.tsgV57RefreshRegistration==='function')window.tsgV57RefreshRegistration();blackoutWeeks=b.data||[];weeklyUnavailable=u.error?[]:(u.data||[]);meetups=meet.error?[]:(meet.data||[]);if(meet.error&&meet.error.code!=='42P01')console.warn('Meetup schedule loading:',meet.error.message);
@@ -3079,7 +3086,7 @@ async function loadPublic(){
  playerUnavailableDates=dailyPlayers.data||[];
  leagueBlackoutDates=dailyBlackouts.data||[];
  const active=seasons.find(x=>x.status==='active')||seasons[0];$('season-label').textContent=active?.name||'Season not yet published';
-await refreshDrawMembership(); renderStandings();renderMatchups();tsgRefreshLiveProjection().catch(console.warn);renderPotentialSchedule();renderCountdown();renderProfile();renderMyMatchups();renderAdminCorrections();renderWeeklyAvailability();renderForfeitControl();
+await refreshDrawMembership(); renderStandings();renderMatchups();tsgRefreshLiveProjection().catch(console.warn);renderPotentialSchedule();renderCountdown();renderProfile();renderMyMatchups();renderAdminCorrections();renderWeeklyAvailability();
  if(isAdmin){populateSeasonSelect();populateDeleteSeasonSelect();renderPlayerManagement();populateBlackoutControl();renderV61tWeekCheck();await loadScheduleLog();await loadPendingRegistrations();}else $('player-management-list').innerHTML='Administrator access required.';
  if(currentUserId)await loadLeagueFlags();
  updateV59Overview();renderSeasonAdmin();renderTvMediaSeasonOptions();if(isAdmin)renderTvMediaAdmin();
@@ -3148,7 +3155,7 @@ async function refreshAuth(){
  $('tsg-registration').classList.toggle('hidden',!!session || !window.tsgV57RegistrationOpen?.() || $('tsg-registration').dataset.open!=='true');
  $('admin-area').classList.toggle('hidden',!isAdmin);
  if(isAdmin){populateSeasonSelect();populateDeleteSeasonSelect();renderPlayerManagement();populateBlackoutControl();}
- renderMyMatchups();renderAdminCorrections();renderWeeklyAvailability();renderForfeitControl();
+ renderMyMatchups();renderAdminCorrections();renderWeeklyAvailability();
  if(session)await loadPublic();
  else {leagueMatchupFlags=[];renderLeagueInbox();}
 }
@@ -3162,7 +3169,7 @@ async function refreshAuth(){
  const approvals=$('tsg-approval-panel');if(approvals)places.players.appendChild(approvals);
  const playerManage=$('player-management-list')?.closest('section.panel');if(playerManage)places.players.appendChild(playerManage);
  const availability=$('weekly-admin-panel');if(availability)places.availability.appendChild(availability);
- const forfeit=$('forfeit-panel');if(forfeit)places.results.appendChild(forfeit);
+
  const correction=$('correction-matchup')?.closest('section.panel');if(correction)places.results.appendChild(correction);
  const preview=$('schedule-preview-panel');if(preview)places.scheduling.appendChild(preview);
  document.querySelectorAll('[data-admin-category]').forEach(button=>button.addEventListener('click',()=>{
@@ -4260,7 +4267,7 @@ function tvSidebarMatchupPages(){
  const upcoming=matchups.filter(m=>
   m.season_id===season.id && weeks.includes(m.week_number) &&
   m.status==='scheduled' &&
-  m.resolution!=='freebie' && m.resolution!=='double_forfeit'
+  (m.resolution??'normal')==='normal'
  ).sort((a,b)=>{
   const ca=appointmentFor(a.id), cb=appointmentFor(b.id);
   const aConfirmed=!!ca?.confirmed_at, bConfirmed=!!cb?.confirmed_at;
@@ -4325,7 +4332,7 @@ function tvOfficialSidebarMarkup(){
   `<div class="lb-side-detail">${esc(tvCurrentSeason()?.name||'Current season')} · Page ${index+1} of ${pages.length}</div>`+
   rows.map(m=>{
    const sports=matchupGames(m).map(g=>`${sportIcon[g.discipline]||'🏆'} ${esc(g.discipline)}`).join(' · ');
-   const status=countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit'?matchStatus(m):'Scheduled';
+   const status=rankedResult(m)?matchStatus(m):'Scheduled';
    return `<div class="lb-side-upcoming tsg-tv-side-official"><div class="tsg-side-week">${esc(status)}</div><div class="tsg-side-pair">${esc(playerName(m.player1_id))}<span class="gold-vs"> VS </span>${esc(playerName(m.player2_id))}</div><small>${sports||'Sport assignments pending'}</small></div>`;
   }).join('');
 }
@@ -4531,7 +4538,7 @@ function skipHighlightSport(){
  if(pane){pane.innerHTML=highlightMarkup(chooseRandom(available));listenToHighlightIframe();}
 }
 function tvSportStats(sport){
- const relevant=matchups.filter(m=>countsInStandings(m) && m.resolution!=='freebie' && m.resolution!=='double_forfeit');
+ const relevant=matchups.filter(m=>countsInStandings(m));
  const tallies=profiles.map(p=>{
   const gs=relevant.filter(m=>m.player1_id===p.id||m.player2_id===p.id).flatMap(matchupGames).filter(g=>g.discipline===sport&&g.winner_id);
   const wins=gs.filter(g=>g.winner_id===p.id).length;
@@ -4549,27 +4556,16 @@ function tvCurrentSeason(){
 function tvSidebarSeason(){
  const current=tvCurrentSeason();
  if(!current)return null;
- const currentHasResults=matchups.some(m=>m.season_id===current.id&&(countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit'));
+ const currentHasResults=matchups.some(m=>m.season_id===current.id&&(rankedResult(m)));
  if(currentHasResults)return {season:current,history:false};
- const historical=seasons.filter(s=>s.id!==current.id&&s.starts_on<current.starts_on&&matchups.some(m=>m.season_id===s.id&&(countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit'))).sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on)))[0];
+ const historical=seasons.filter(s=>s.id!==current.id&&s.starts_on<current.starts_on&&matchups.some(m=>m.season_id===s.id&&(rankedResult(m)))).sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on)))[0];
  return {season:historical||current,history:!!historical};
 }
 function tvSeasonRankings(seasonId){
- const matches=matchups.filter(m=>m.season_id===seasonId&&(countsInStandings(m)||m.resolution==='freebie'||m.resolution==='double_forfeit'));
- return profiles.map(p=>{
-  let wins=0,losses=0,gameWins=0,freebies=0;
-  matches.filter(m=>m.player1_id===p.id||m.player2_id===p.id).forEach(m=>{
-   if(m.resolution==='freebie'){if(m.forfeit_winner_id===p.id){wins++;freebies++}else losses++;return;}
-   if(m.resolution==='double_forfeit'){losses++;return;}
-   const gs=matchupGames(m),a=gs.filter(g=>g.winner_id===m.player1_id).length,b=gs.filter(g=>g.winner_id===m.player2_id).length;
-   gameWins+=gs.filter(g=>g.winner_id===p.id).length;
-   if((m.player1_id===p.id&&a>b)||(m.player2_id===p.id&&b>a))wins++;else if(a!==b)losses++;
-  });
-  return {...p,wins,losses,gameWins,freebies};
- }).filter(p=>p.wins||p.losses||p.gameWins).sort((a,b)=>b.wins-a.wins||b.gameWins-a.gameWins||a.display_name.localeCompare(b.display_name));
+ return rankMatchups(matchups.filter(m=>m.season_id===seasonId)).filter(p=>p.wins||p.losses||p.gameWins);
 }
 function tvSeasonSportStats(sport,seasonId){
- const relevant=matchups.filter(m=>m.season_id===seasonId&&countsInStandings(m)&&!['freebie','double_forfeit'].includes(m.resolution));
+ const relevant=matchups.filter(m=>m.season_id===seasonId&&countsInStandings(m));
  return profiles.map(p=>{
   const played=relevant.filter(m=>m.player1_id===p.id||m.player2_id===p.id).flatMap(matchupGames).filter(g=>g.discipline===sport&&g.winner_id);
   const wins=played.filter(g=>g.winner_id===p.id).length;
@@ -4652,7 +4648,7 @@ function renderLeagueSidebar(){
    `<div class="lb-side-detail">${Math.round(100*top.wins/(top.wins+top.losses))}% win rate · ${top.wins}W–${top.losses}L</div>`+
    `<div class="lb-side-bar"><i style="width:${Math.round(100*top.wins/(top.wins+top.losses))}%"></i></div>`+
    `<div class="lb-side-metric-grid"><div class="lb-side-stat"><b>${top.gameWins}</b><small>Sport wins</small></div>`+
-   `<div class="lb-side-stat"><b>${top.freebies}</b><small>Freebie wins</small></div></div>`:'';
+   `<div class="lb-side-stat"><b>${top.wins+top.losses}</b><small>Matchups</small></div></div>`:'';
  }else if(SPORTS.includes(section)){
   const rows=tvSeasonSportStats(section,seasonId),leader=rows[0];
   root.innerHTML=leader?
@@ -4759,7 +4755,7 @@ function updateClubhouseHeader(deadline){
  const seasonId=tvSidebarSeason()?.season?.id;
  const currentTvSeason=tvCurrentSeason();
  const seasonMatchups=seasonId?matchups.filter(m=>m.season_id===seasonId):[];
- const finished=seasonMatchups.filter(m=>m.status==='completed'||m.status==='played_ahead'||m.resolution==='freebie'||m.resolution==='double_forfeit').length;
+ const finished=seasonMatchups.filter(m=>rankedResult(m)).length;
  if($('lb-side-players'))$('lb-side-players').textContent=active;
  if($('lb-side-matchups'))$('lb-side-matchups').textContent=seasonMatchups.length;
  if($('lb-side-results'))$('lb-side-results').textContent=finished;
@@ -4825,7 +4821,7 @@ function renderLunchroom(){
   }else html='<div class="lb-tv-empty">No open matchups yet.</div>';
  }else if(page==='Standings'){
   const rows=leaderboard().slice(0,6);
-  html=`<div class="lb-tv-section-title">League standings</div>${rows.length?rows.map((p,i)=>`<div class="lb-tv-leader"><div class="lb-tv-rank">${i+1}</div><div class="lb-tv-name">${esc(p.display_name)}${p.freebies?` <span class="lb-tv-minor">· ${p.freebies} freebie${p.freebies===1?'':'s'}</span>`:''}</div><div class="lb-tv-record">${p.wins} W <span class="lb-tv-minor">· ${p.losses} L · ${p.gameWins} GW</span></div></div>`).join(''):'<div class="lb-tv-empty">Standings will appear once the season begins.</div>'}`;
+  html=`<div class="lb-tv-section-title">League standings</div>${rows.length?rows.map((p,i)=>`<div class="lb-tv-leader"><div class="lb-tv-rank">${i+1}</div><div class="lb-tv-name">${esc(p.display_name)}</div><div class="lb-tv-record">${p.wins} W <span class="lb-tv-minor">· ${p.losses} L · ${p.gameWins} GW</span></div></div>`).join(''):'<div class="lb-tv-empty">Standings will appear once the season begins.</div>'}`;
 
 
 
@@ -4833,7 +4829,7 @@ function renderLunchroom(){
 
 
  }else{
-  const finished=matchups.filter(m=>m.status==='completed'||m.status==='played_ahead'||m.resolution==='freebie'||m.resolution==='double_forfeit').sort((a,b)=>new Date(b.resolved_at||b.submitted_at||0)-new Date(a.resolved_at||a.submitted_at||0)).slice(0,4);
+  const finished=matchups.filter(m=>rankedResult(m)).sort((a,b)=>new Date(b.resolved_at||b.submitted_at||0)-new Date(a.resolved_at||a.submitted_at||0)).slice(0,4);
   html=`<div class="lb-tv-section-title">Recent results</div>${finished.length?finished.map(m=>`<div class="lb-tv-fixture"><div class="lb-tv-fixture-top"><span>FINAL</span><span>${esc(matchStatus(m))}</span></div><div class="lb-tv-fixture-names">${esc(playerName(m.player1_id))} <span class="lb-tv-versus">${m.resolution==='normal'?`${matchupScore(m).a} – ${matchupScore(m).b}`:'VS'}</span> ${esc(playerName(m.player2_id))}</div><div class="lb-tv-fixture-sports">${esc(matchupGames(m).map(g=>sportIcon[g.discipline]||g.discipline).join(' · '))}</div></div>`).join(''):'<div class="lb-tv-empty">Results will appear after the first matches.</div>'}`;
  }
  // Permanent overlay panes prevent YouTube from restarting at each weather break.
@@ -5041,7 +5037,7 @@ if(new URLSearchParams(location.search).get('display')==='1'){
  setInterval(()=>refreshSportsWire(),SPORTS_REFRESH_MS);
  refreshSportsWire(true);
 }
-// Version 4: weekly availability and adjudicated forfeits.
+// Version 4: weekly availability.
 // Version 48: all date-only calendars use Calgary calendar dates.
 function dateAdd(ymd,days){const d=new Date(ymd+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
 function dayWeekCount(s){return Math.ceil(((Date.parse(s.ends_on+'T12:00:00Z')-Date.parse(s.starts_on+'T12:00:00Z'))/86400000+1)/7);}
@@ -5161,23 +5157,6 @@ async function loadScheduleLog(){const node=$('schedule-change-log');if(!node)re
  const {data,error}=await client.from('league_schedule_changes').select('week_number,changed_at,change_type,description').order('changed_at',{ascending:false}).limit(30);
  node.innerHTML=error?`<p class="muted">${esc(error.message)}</p>`:(data?.length?data.map(x=>`<div class="audit-row"><strong>${esc(x.change_type)}</strong><div>${esc(String(x.description||'').replace(/week\s*\d+/gi,'previous schedule'))}</div><small>${new Date(x.changed_at).toLocaleString()}</small></div>`).join(''):'<p class="muted">No schedule changes yet.</p>');
 }
-function renderForfeitControl(){const select=$('forfeit-matchup');if(!select)return;const old=select.value;
- const eligible=matchups.filter(m=>(m.status==='scheduled'||m.status==='missed')&&!m.submitted_at&&m.deadline&&new Date(m.deadline)<new Date()&&m.resolution==='normal');
- select.innerHTML=eligible.length?eligible.map(m=>`<option value="${esc(m.id)}">${esc(playerName(m.player1_id))} vs ${esc(playerName(m.player2_id))}</option>`).join(''):'<option value="">No overdue unresolved matchups</option>';
- if(eligible.some(m=>m.id===old))select.value=old;
- renderForfeitChoices();
-}
-function renderForfeitChoices(){const m=matchups.find(x=>x.id===$('forfeit-matchup')?.value),select=$('forfeit-resolution');if(!select)return;
- select.innerHTML=m?`<option value="player1">Freebie win — ${esc(playerName(m.player1_id))}</option><option value="player2">Freebie win — ${esc(playerName(m.player2_id))}</option><option value="both">Both players forfeited</option>`:'<option value="">Select overdue matchup first</option>';
-}
-$('forfeit-matchup').addEventListener('change',renderForfeitChoices);
-$('resolve-forfeit').onclick=async()=>{const mid=$('forfeit-matchup').value,resolution=$('forfeit-resolution').value,match=matchups.find(m=>m.id===mid);
- if(!match)return $('forfeit-message').textContent='Select an overdue matchup first.';
- if(!confirm(`Record ${resolution==='both'?'double forfeit':`freebie win for ${playerName(resolution==='player1'?match.player1_id:match.player2_id)}`}? This affects standings and cannot be submitted again by players.`))return;
- const b=$('resolve-forfeit');b.disabled=true;
- try{const {error}=await client.rpc('resolve_league_forfeit',{p_matchup_id:mid,p_resolution:resolution});if(error)throw error;await loadPublic();$('forfeit-message').textContent='Decision recorded and standings updated.';}
- catch(err){$('forfeit-message').textContent=err.message||'Unable to save forfeit decision.';}finally{b.disabled=false;}
-};
 $('invite-player-button').onclick = async () => {
   const name = $('invite-player-name').value.trim();
   const email = $('invite-player-email').value.trim();
@@ -5908,7 +5887,7 @@ if (tsgInviteLink.isInvite) {
  }
  document.querySelector('#home .tsg-v56c-navigation').before(tabs);
  const sections={};
- const rulePage=document.createElement('section');rulePage.className='panel tsg-v58-rules-panel';rulePage.innerHTML='<article class="tsg-v58-rules-content" aria-label="Official league rules">\n<p class="tsg-v58-motto">All skill levels welcome. Good attitudes required.</p>\n<p>One crew. Five sports. Bragging rights. The league is about friendly competition and getting together after work. Whether you play to win or simply want to join in, you\'re welcome.</p>\n<section><h3>1. Active matchups</h3><p><strong>The three sports assigned to your matchup are the three sports you must play.</strong> They are chosen by the league and shown beside your opponent on the Matchups and My League pages. <strong>Players cannot substitute or choose different sports.</strong> Play at least one game in each of the three assigned sports. All three must be completed and reported for the matchup to count.</p></section>\n<section><h3>2. Choose how much you play</h3><p>For each assigned sport, both players agree <strong>before starting</strong> whether to play one game, best of 3, or best of 5. Winning the sport counts as <strong>one game win</strong> in league tracking, whether you won 1–0, 2–1, or 3–2.</p></section>\n<section><h3>3. Winning the matchup</h3><p>Each assigned sport awards one game win. Winning two of the three sports wins the matchup, but <strong>you must still play the third sport</strong>.</p></section>\n<section><h3>4. Scheduling</h3><p>You can have up to <strong>two open matchups with different opponents</strong>. Play them in either order during the season. Check Matchups to see who you’re playing. In My League, propose a day for each matchup and have your opponent confirm it.</p><p>After all three sports are played, either player submits all three winners once. That opens one spot for each player. Your other matchup stays in place. If there’s no suitable opponent yet, the league checks again automatically.</p><p>Mark days you can’t play in My League. This won’t cancel a matchup you already have. If you’re stuck, report a scheduling issue there.</p></section><section><h3>5. Standings</h3><p>Players are ranked by total matchup wins. Total game wins across assigned sports break ties.</p><p><strong>So don\'t skip that third game!</strong> Even if you\'ve already won or lost the matchup, that final game could make all the difference in the standings. Plus, it\'s another chance to earn some bragging rights.</p></section>\n<section><h3>6. Taking a break</h3><p>Ask an administrator to suspend matchmaking. Any open matchups are cancelled without a win or loss for either player. Your opponents can be paired again. Completed results stay on record. Ask to be reactivated when you return.</p></section><section><h3>7. Official sporting rules</h3>\n<div class="tsg-v58-sport"><h4>🏓 Ping Pong</h4><p>First to 11, win by 2. Serves alternate every two points, then each point at 10–10. A serve bounces on your side and then your opponent\'s; a legal net-touching serve is replayed.</p></div>\n<div class="tsg-v58-sport"><h4>🎯 Darts</h4><p>301, <strong>double-out</strong>. Three darts per turn. Reach exactly zero with a double to win. Going below zero, leaving 1, or reaching zero without a double is a bust; reset to the score at the start of the turn.</p></div>\n<div class="tsg-v58-sport"><h4>🎱 Pool</h4><p>Standard 8-ball. Clear your solids or stripes, then call the pocket for the 8-ball. Pocketing the 8-ball early or in the wrong pocket, or scratching while pocketing it, is a loss. Other fouls follow agreed house rules.</p></div>\n<div class="tsg-v58-sport"><h4>🏒 Air Hockey</h4><p>First to 7 goals. No touching the puck with your hands or trapping it by lifting your mallet. Goals count when the puck enters the goal.</p></div>\n<div class="tsg-v58-sport"><h4>🏓 Beer Pong</h4><p>Ten cups in a triangle on each side. One throw per player per turn. A successful shot removes one cup. First to clear the opponent\'s cups wins.</p></div>\n</section>\n<section><h3>8. Most important rule</h3><p>Show up, respect your opponent, have a laugh, and enjoy some friendly competition with the crew.</p><p><strong>All skill levels welcome. Good attitudes required.</strong></p></section>\n</article>';pages.rules.push(rulePage);
+ const rulePage=document.createElement('section');rulePage.className='panel tsg-v58-rules-panel';rulePage.innerHTML='<article class="tsg-v58-rules-content" aria-label="Official league rules">\n<p class="tsg-v58-motto">All skill levels welcome. Good attitudes required.</p>\n<p>One crew. Five sports. Bragging rights. The league is about friendly competition and getting together after work. Whether you play to win or simply want to join in, you\'re welcome.</p>\n<section><h3>1. Active matchups</h3><p><strong>The three sports assigned to your matchup are the three sports you must play.</strong> They are chosen by the league and shown beside your opponent on the Matchups and My League pages. <strong>Players cannot substitute or choose different sports.</strong> Play at least one game in each of the three assigned sports. All three must be completed and reported for the matchup to count.</p></section>\n<section><h3>2. Choose how much you play</h3><p>For each assigned sport, both players agree <strong>before starting</strong> whether to play one game, best of 3, or best of 5. Winning the sport counts as <strong>one game win</strong> in league tracking, whether you won 1–0, 2–1, or 3–2.</p></section>\n<section><h3>3. Winning the matchup</h3><p>Each assigned sport awards one game win. Winning two of the three sports wins the matchup, but <strong>you must still play the third sport</strong>.</p></section>\n<section><h3>4. Scheduling</h3><p>You can have up to <strong>two open matchups with different opponents</strong>. Play them in either order during the season. Check Matchups to see who you’re playing. In My League, propose a day for each matchup and have your opponent confirm it.</p><p>After all three sports are played, either player submits all three winners once. That opens one spot for each player. Your other matchup stays in place. If there’s no suitable opponent yet, the league checks again automatically.</p><p>Mark days you can’t play in My League. This won’t cancel a matchup you already have. If you’re stuck, report a scheduling issue there.</p></section><section><h3>5. Standings</h3><p>A matchup counts toward your wins once all three sports are played and reported. Total matchup wins determine the standings. Game wins break ties.</p><p><strong>So don\'t skip that third game!</strong> Even if you\'ve already won or lost the matchup, that final game could make all the difference in the standings. Plus, it\'s another chance to earn some bragging rights.</p></section>\n<section><h3>6. Taking a break</h3><p>Ask an administrator to suspend matchmaking. Any open matchups are cancelled without a win or loss for either player. Your opponents can be paired again. Completed results stay on record. Ask to be reactivated when you return.</p></section><section><h3>7. Official sporting rules</h3>\n<div class="tsg-v58-sport"><h4>🏓 Ping Pong</h4><p>First to 11, win by 2. Serves alternate every two points, then each point at 10–10. A serve bounces on your side and then your opponent\'s; a legal net-touching serve is replayed.</p></div>\n<div class="tsg-v58-sport"><h4>🎯 Darts</h4><p>301, <strong>double-out</strong>. Three darts per turn. Reach exactly zero with a double to win. Going below zero, leaving 1, or reaching zero without a double is a bust; reset to the score at the start of the turn.</p></div>\n<div class="tsg-v58-sport"><h4>🎱 Pool</h4><p>Standard 8-ball. Clear your solids or stripes, then call the pocket for the 8-ball. Pocketing the 8-ball early or in the wrong pocket, or scratching while pocketing it, is a loss. Other fouls follow agreed house rules.</p></div>\n<div class="tsg-v58-sport"><h4>🏒 Air Hockey</h4><p>First to 7 goals. No touching the puck with your hands or trapping it by lifting your mallet. Goals count when the puck enters the goal.</p></div>\n<div class="tsg-v58-sport"><h4>🏓 Beer Pong</h4><p>Ten cups in a triangle on each side. One throw per player per turn. A successful shot removes one cup. First to clear the opponent\'s cups wins.</p></div>\n</section>\n<section><h3>8. Most important rule</h3><p>Show up, respect your opponent, have a laugh, and enjoy some friendly competition with the crew.</p><p><strong>All skill levels welcome. Good attitudes required.</strong></p></section>\n</article>';pages.rules.push(rulePage);
  for(const key of Object.keys(pages)){
   const section=document.createElement('div');section.className='tsg-page';section.id='page-'+key;
   if(key!=='home'){
