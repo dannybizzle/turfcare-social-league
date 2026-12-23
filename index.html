@@ -2406,6 +2406,15 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
  #standings .standing-name .player-link{font-size:13px}
  #standings .standing-suspended{max-width:100%;font-size:10px;padding:2px 4px}
 }
+@media(max-width:375px){
+ #page-standings .home-standings-grid .panel{padding-inline:8px}
+ #standings :is(td,th){padding-inline:1px}
+ #standings th:first-child,#standings th.num{width:9%}
+ #standings th:last-child{width:16%}
+ #standings th{font-size:10px}
+ #standings .rank-shift{min-width:0;padding-inline:2px;font-size:11px}
+ #standings .standing-suspended{padding-inline:2px;font-size:9px}
+}
 </style>
 </head>
 <body>
