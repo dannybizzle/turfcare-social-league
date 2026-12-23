@@ -2647,7 +2647,10 @@ body:has(#v8-dialog[open]){overflow:hidden}
 .v8-line{text-align:center;gap:4px}
 .v8-line span{font-weight:600;color:#426456}
 .v8-line:nth-child(even){background:#edf2eb}
-#v8-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+#v8-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(175px,1fr) auto;gap:12px;align-items:end}
+#v8-filters label{min-width:0}
+#v8-clear{margin-bottom:6px}
+@media(max-width:900px){#v8-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #v8-filters label,#v8-dialog label{display:block;color:#143d2f;font-weight:700;margin:0}
 #v8-filters :is(input,select),#v8-dialog select{width:100%;min-width:0;margin:6px 0;font:500 16px/1.4 Manrope,Arial,sans-serif}
 #v8-count{font-size:14px;color:#52665f}
@@ -3633,13 +3636,18 @@ function v8Result(r){
  <div class="v8-pair">${name(0)}<i>${r.both?'—':r.scores.join(' – ')}</i>${name(1)}</div>
  ${r.both?'<p>Both players recorded a loss.</p>':`<div class="v8-winners">${r.played.map(g=>`<div><small>${esc(g.discipline)}</small><b>${esc(playerName(g.winner_id))}</b></div>`).join('')}</div>`}</article>`;
 }
-function v8Filter(rows,season,query){
+function matchesSubmissionDate(m,date){
+ if(!date)return true;
+ const t=correctionTime(m);
+ return t!==null&&correctionDay.format(t)===date;
+}
+function v8Filter(rows,season,query,date){
  const q=query.trim().toLocaleLowerCase();
- return rows.filter(r=>(!season||r.m.season_id===season)&&(!q||r.ids.some(id=>playerName(id).toLocaleLowerCase().includes(q))));
+ return rows.filter(r=>(!season||r.m.season_id===season)&&matchesSubmissionDate(r.m,date)&&(!q||r.ids.some(id=>playerName(id).toLocaleLowerCase().includes(q))));
 }
 function v8Results(){
  if(!currentUserId||!$('v8-list'))return;
- const rows=v8Filter(v8Archive,$('v8-season').value,$('v8-search').value);
+ const rows=v8Filter(v8Archive,$('v8-season').value,$('v8-search').value,$('v8-date').value);
  $('v8-count').textContent=`${rows.length} ${rows.length===1?'result':'results'} · Newest submissions first`;
  $('v8-list').innerHTML=rows.slice(0,v8Limit).map(v8Result).join('')||'<p>No results match these filters.</p>';
  $('v8-more').hidden=rows.length<=v8Limit;
@@ -3699,6 +3707,7 @@ function v8Clear(){
   if(id==='v8-news'||id==='v8-dash')el.hidden=true;
  }
  if($('v8-search'))$('v8-search').value='';
+ if($('v8-date'))$('v8-date').value='';
 }
 function v8Open(html){
  const dialog=$('v8-dialog');
@@ -3728,7 +3737,8 @@ function v8Bind(){
   const people=v8DialogData.people;
   $('v8-history').innerHTML=v8Meetings(people.get(selectedProfileId),people.get(e.target.value));
  });
- for(const id of ['v8-season','v8-search'])$(id).addEventListener(id==='v8-search'?'input':'change',()=>{v8Limit=12;v8Results()});
+ $('v8-clear').onclick=()=>{for(const id of ['v8-season','v8-search','v8-date'])$(id).value='';v8Limit=12;v8Results()};
+ for(const id of ['v8-season','v8-search','v8-date'])$(id).addEventListener(id==='v8-search'?'input':'change',()=>{v8Limit=12;v8Results()});
  $('v8-more').onclick=()=>{v8Limit+=12;v8Results()};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();v8InstallPrompt=e;$('v8-install').hidden=false});
  $('v8-install').onclick=async()=>{
@@ -4578,8 +4588,7 @@ function renderAdminCorrections(filterOnly=false){
  const terms=$('correction-search').value.toLowerCase().split(/\s+/).filter(x=>x&&x!=='vs'&&x!=='vs.');
  const available=matchups.filter(m=>{
   if(!countsInStandings(m))return false;
-  const t=correctionTime(m);
-  if(date&&(t===null||correctionDay.format(t)!==date))return false;
+  if(!matchesSubmissionDate(m,date))return false;
   const names=(playerName(m.player1_id)+' '+playerName(m.player2_id)).toLowerCase();
   return terms.every(term=>names.includes(term))&&matchupGames(m).length===3;
  }).sort((a,b)=>(correctionTime(b)??-Infinity)-(correctionTime(a)??-Infinity));
@@ -6898,7 +6907,7 @@ if (tsgInviteLink.isInvite) {
    h.append(small,h2,p);section.append(h);
   }
   pages[key].forEach(el=>section.appendChild(el));
-  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" placeholder="Player name" autocomplete="off"></label><label>Season<select id="v8-season"><option value="">All seasons</option></select></label></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
+  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" placeholder="Player name" autocomplete="off"></label><label>Season<select id="v8-season"><option value="">All seasons</option></select></label><label>Submitted on (Calgary)<input type="date" id="v8-date"></label><button type="button" id="v8-clear" class="secondary">Clear filters</button></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
   if(key==='home'){
    const news=document.createElement('section');news.id='v8-news';news.hidden=true;
    const facts=section.querySelector('.v6-facts');if(facts)facts.after(news);else section.prepend(news);
