@@ -3070,7 +3070,7 @@ body:has(#v8-dialog[open]){overflow:hidden}
  <div class="panel tsg-v59f-calendar-panel"><h4>Recent schedule changes</h4><div id="schedule-change-log" class="admin-week-list"></div></div>
 </div>
 </section>
-<section class="panel score-panel"><h3>Correct a matchup result</h3><p class="muted">Admin only. Select a published matchup, choose the winners of its three assigned sports, and save the corrected result. All changes replace the previous result.</p><label for="correction-matchup">Choose matchup</label><select id="correction-matchup"></select><div id="correction-games"></div><button id="save-correction" type="button" style="margin-top:12px">Save corrected result</button><div id="correction-message" class="notice" role="status"></div></section>
+<section class="panel score-panel"><h3>Correct a matchup result</h3><p class="muted">Admin only. Select a published matchup, choose the winners of its three assigned sports, and save the corrected result. All changes replace the previous result.</p><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px"><div style="flex:2 1 200px;min-width:0"><label for="correction-search">Find players</label><input type="search" id="correction-search" placeholder="One or both names" autocomplete="off"></div><div style="flex:1 1 165px;min-width:0"><label for="correction-date">Submitted on (Calgary)</label><input type="date" id="correction-date"></div><button type="button" class="secondary" id="correction-clear">Clear filters</button></div><label for="correction-matchup">Choose matchup · newest first</label><select id="correction-matchup" style="width:100%;min-width:0;max-width:100%"></select><p id="correction-detail" class="muted" aria-live="polite"></p><div id="correction-games"></div><button id="save-correction" type="button" style="margin-top:12px">Save corrected result</button><div id="correction-message" class="notice" role="status"></div></section>
 <section id="schedule-preview-panel" class="panel hidden" style="margin-top:16px"><h3>Schedule preview</h3><div id="schedule-preview" class="preview"></div><div class="notice" id="schedule-summary"></div><button id="publish-schedule" class="hidden" disabled>Automatic publishing only</button> <button id="cancel-preview" class="secondary">Discard preview</button><div id="admin-message" role="status"></div></section>
 </section>
 <div class="foot">Turfcare Social Games League · Built for the crew</div>
@@ -4564,19 +4564,40 @@ $('player-management-list').addEventListener('click',async e=>{
   }catch(error){showPlayerMessage(error.message||'The action could not be completed.',true);}
   finally{tsgRosterBusy.delete(playerId);button.disabled=false;if(isAdmin)renderPlayerManagement();}
 });
-function renderAdminCorrections(){
- const sel=$('correction-matchup');if(!sel||!isAdmin)return;
- const previous=sel.value;
- const available=matchups.filter(m=>countsInStandings(m)&&matchupGames(m).length===3).slice().sort((a,b)=>a.week_number-b.week_number);
- sel.innerHTML=available.length?available.map(m=>`<option value="${esc(m.id)}">${esc(playerName(m.player1_id))} vs ${esc(playerName(m.player2_id))} (${esc(matchStatus(m))})</option>`).join(''):'<option value="">No published matchups</option>';
- if(available.some(m=>m.id===previous))sel.value=previous;
- renderAdminCorrectionGames();
+const correctionClock=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+const correctionDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Edmonton',year:'numeric',month:'2-digit',day:'2-digit'});
+function correctionTime(m){const t=Date.parse(m.submitted_at);return Number.isFinite(t)?t:null;}
+function correctionLabel(m){
+ const t=correctionTime(m),{a,b}=matchupScore(m);
+ const when=t===null?'Submission date unavailable':correctionClock.format(t);
+ return when+' · '+playerName(m.player1_id)+' '+a+'–'+b+' '+playerName(m.player2_id)+' · #'+String(m.id).slice(0,8);
 }
+function renderAdminCorrections(filterOnly=false){
+ const sel=$('correction-matchup');if(!sel||!isAdmin)return;
+ const previous=sel.value,date=$('correction-date').value;
+ const terms=$('correction-search').value.toLowerCase().split(/\s+/).filter(x=>x&&x!=='vs'&&x!=='vs.');
+ const available=matchups.filter(m=>{
+  if(!countsInStandings(m))return false;
+  const t=correctionTime(m);
+  if(date&&(t===null||correctionDay.format(t)!==date))return false;
+  const names=(playerName(m.player1_id)+' '+playerName(m.player2_id)).toLowerCase();
+  return terms.every(term=>names.includes(term))&&matchupGames(m).length===3;
+ }).sort((a,b)=>(correctionTime(b)??-Infinity)-(correctionTime(a)??-Infinity));
+ sel.disabled=!available.length;
+ sel.innerHTML=available.length?available.map(m=>`<option value="${esc(m.id)}">${esc(correctionLabel(m))}</option>`).join(''):'<option value="">No matching results</option>';
+ if(available.some(m=>m.id===previous))sel.value=previous;
+ if(filterOnly!==true||!previous||previous!==sel.value||!$('correction-games').querySelector('select'))renderAdminCorrectionGames();
+}
+$('correction-search').addEventListener('input',()=>renderAdminCorrections(true));
+$('correction-date').addEventListener('change',()=>renderAdminCorrections(true));
+$('correction-clear').onclick=()=>{$('correction-search').value='';$('correction-date').value='';renderAdminCorrections(true);};
 function renderAdminCorrectionGames(){
  const m=matchups.find(m=>m.id===$('correction-matchup').value);
  const target=$('correction-games');
+ $('correction-message').textContent='';
+ $('correction-detail').textContent=m?[correctionLabel(m),seasons.find(s=>s.id===m.season_id)?.name,m.submitted_by?'Submitted by '+playerName(m.submitted_by):''].filter(Boolean).join(' · '):'';
  $('save-correction').disabled=!m;
- if(!m){target.innerHTML='<div class="empty">Choose a published matchup.</div>';return;}
+ if(!m){target.innerHTML='<div class="empty">No results found. Try clearing the filters.</div>';return;}
  target.innerHTML=matchupGames(m).map(g=>`<div class="score-row"><label for="correct-${esc(g.id)}">${sportIcon[g.discipline]||''} ${esc(g.discipline)}</label><select id="correct-${esc(g.id)}" data-correct-game="${esc(g.id)}"><option value="">Choose winner</option><option value="${esc(m.player1_id)}" ${g.winner_id===m.player1_id?'selected':''}>${esc(playerName(m.player1_id))}</option><option value="${esc(m.player2_id)}" ${g.winner_id===m.player2_id?'selected':''}>${esc(playerName(m.player2_id))}</option></select></div>`).join('');
 }
 $('correction-matchup').addEventListener('change',renderAdminCorrectionGames);
@@ -4584,10 +4605,10 @@ $('save-correction').onclick=async()=>{
  const m=matchups.find(m=>m.id===$('correction-matchup').value);if(!m)return;
  const choices=[...$('correction-games').querySelectorAll('select[data-correct-game]')];
  if(choices.length!==3||choices.some(x=>!x.value))return showCorrectionMessage('Select a winner for all three sports.',true);
- if(!confirm(`Replace the results for ${playerName(m.player1_id)} vs ${playerName(m.player2_id)}?`))return;
+ if(!confirm(`Replace this recorded result?\n\n${correctionLabel(m)}`))return;
  const button=$('save-correction');button.disabled=true;
  try{const {error}=await client.rpc('correct_league_matchup',{p_matchup_id:m.id,p_results:choices.map(x=>({game_id:x.dataset.correctGame,winner_id:x.value}))});if(error)throw error;await loadPublic();showCorrectionMessage('Result corrected successfully.');}
- catch(err){showCorrectionMessage(err.message||'Could not correct results.',true);}finally{button.disabled=false;}
+ catch(err){showCorrectionMessage(err.message||'Could not correct results.',true);}finally{button.disabled=!$('correction-matchup').value;}
 };
 function showCorrectionMessage(msg,error=false){$('correction-message').className=error?'status error':'status';$('correction-message').textContent=msg;}
 function showScoreMessage(msg,error=false){$('score-message').className=error?'status error':'status';$('score-message').textContent=msg;}
