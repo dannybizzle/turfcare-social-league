@@ -2396,47 +2396,33 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 @media(prefers-reduced-motion:no-preference){.power-entry{animation:deskIn .36s both}}
 </style>
 <style>
-#standings .streak-col{text-align:center;white-space:nowrap}
-#standings .win-pct{white-space:nowrap;font-weight:800}
-#standings .form-mobile{display:none}
-@media(max-width:650px){
- #standings .win-pct{display:none}
- #standings .form-mobile{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#365648;font-weight:700}
-}
-@media(min-width:651px) and (max-width:760px){
- #standings .form-mobile{display:inline-flex}
- #standings .form-mobile>span:first-child{display:none}
-}
-@media(max-width:760px){
- #standings .streak-col{display:none}
- #standings .streak-mobile{display:inline-block;text-align:center}
-}
-#standings .shift-col{text-align:center;white-space:nowrap;color:#52665f}
+#page-standings .home-standings-grid{grid-template-columns:minmax(0,1fr)}
+#standings :is(th,td):not(:nth-child(2)){text-align:center;white-space:nowrap}
+#standings td:first-child,#standings .win-pct{font-weight:800}
+#standings .prior-col{color:#52665f}
 #standings .rank-shift{display:inline-block;min-width:3.4em;padding:.25em .36em;border-radius:6px;font-weight:800;font-size:.9em;line-height:1.25}
 #standings .gain{background:#dff4e8;color:#08623f}
 #standings .drop{background:#fce6e3;color:#a12926}
 #standings .debut{background:#f9edce;color:#74540b}
 #standings .shift-note{margin:14px 0 0;font-size:.84rem;line-height:1.5;color:#50665c}
-@media(max-width:650px){
- #page-standings .home-standings-grid{grid-template-columns:minmax(0,1fr)}
- #standings table{table-layout:fixed;width:100%;min-width:0;font-size:13px}
- #standings :is(td,th){padding:10px 2px;white-space:normal;letter-spacing:0}
- #standings th{font-size:11px;line-height:1.15}
- #standings th:first-child{width:8%}
- #standings th.shift-col{width:18%}
- #standings th.num{width:8%}
- #standings th:last-child{width:15%}
- #standings .standing-name .player-link{font-size:13px}
- #standings .standing-suspended{max-width:100%;font-size:10px;padding:2px 4px}
+@media(max-width:840px){
+ #standings table,#standings tbody{display:block;width:100%;min-width:0}
+ #standings thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #standings tbody tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 0;border-bottom:1px solid var(--line)}
+ #standings tbody td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;grid-column:span 2;min-width:0;padding:6px 1px;border:0;font-size:14px;line-height:1.2}
+ #standings tbody td:first-child{grid-column:span 1}
+ #standings tbody td:nth-child(2){grid-column:span 3;align-items:flex-start;padding-inline:4px}
+ #standings tbody td:nth-child(n+5){margin-top:5px;border-top:1px solid #143c2b17}
+ #standings tbody td::before{content:attr(data-stat);color:#50665c;font:700 clamp(10px,2.6vw,12px)/1.2 Manrope,Arial,sans-serif;white-space:nowrap}
+ #standings .standing-name{min-width:0;max-width:100%;align-items:flex-start}
+ #standings .standing-name .player-link{font-size:14px;padding:0}
+ #standings .standing-suspended{font-size:10px;padding:2px 4px}
+ #standings .rank-shift{text-align:center}
 }
-@media(max-width:375px){
+@media(max-width:420px){
  #page-standings .home-standings-grid .panel{padding-inline:8px}
- #standings :is(td,th){padding-inline:1px}
- #standings th:first-child,#standings th.num{width:9%}
- #standings th:last-child{width:16%}
- #standings th{font-size:10px}
- #standings .rank-shift{min-width:0;padding-inline:2px;font-size:11px}
- #standings .standing-suspended{padding-inline:2px;font-size:9px}
+ #standings tbody td{font-size:13px}
+ #standings .standing-name .player-link{font-size:13px}
 }
 </style>
 </head>
@@ -2974,10 +2960,20 @@ function renderStandings(){
  const ranked=tvPowerPages().flat(),ids=new Set(ranked.map(p=>p.id));
  const waiting=profiles.filter(p=>!ids.has(p.id)).sort((a,b)=>a.display_name.localeCompare(b.display_name));
  const rows=[...ranked,...waiting.map(p=>({...p,rank:null,wins:0,losses:0,gameWins:0}))];
- $('standings').innerHTML=rows.length?`<div class="table-scroll"><table>
- <thead><tr><th>#</th><th class="shift-col" title="Rank change over seven days">7 days</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="num win-pct" title="Matchup win percentage">Win %</th><th class="streak-col">Streak</th><th class="num">Game wins</th></tr></thead>
- <tbody>${rows.map(p=>`<tr><td>${p.rank||'—'}</td><td class="shift-col">${standingsMovement(p)}</td><td><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}<span class="form-mobile"><span>${p.pct??"—"} win rate</span>${p.run?`<span class="streak-mobile">${streakBadge(p)}</span>`:""}</span></div></td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="num win-pct">${p.pct??"—"}</td><td class="streak-col">${streakBadge(p)}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>
- <p class="shift-note">${ranked.length?'W3 means three straight matchup wins. L2 means two straight losses. ':''}${ranked.length&&!ranked[0].known?'Previous rankings are unavailable.':ranked.length?'Arrows show places gained or lost in the past 7 days. NEW means a first ranking this week.':''}${waiting.length?' Players receive a rank after their first result this season.':''}</p>`:'<div class="empty">Players will appear here once they have registered.</div>';
+ const columns=['Rank','Player','W – L','Win %','Streak','Game Wins','Last Week','Change'];
+ $('standings').innerHTML=rows.length?`<div class="table-scroll"><table aria-label="League standings">
+ <thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(p=>`<tr>
+ <td data-stat="${columns[0]}">${p.rank||'—'}</td>
+ <td data-stat="${columns[1]}"><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}</div></td>
+ <td data-stat="${columns[2]}">${p.wins} – ${p.losses}</td>
+ <td data-stat="${columns[3]}" class="win-pct">${p.pct??'—'}</td>
+ <td data-stat="${columns[4]}">${streakBadge(p)}</td>
+ <td data-stat="${columns[5]}">${p.gameWins}</td>
+ <td data-stat="${columns[6]}" class="prior-col">${p.prior||'—'}</td>
+ <td data-stat="${columns[7]}">${standingsMovement(p)}</td>
+ </tr>`).join('')}</tbody></table></div>
+ <p class="shift-note">${ranked.length?'W3 means three straight matchup wins. L2 means two straight losses. ':''}${ranked.length&&!ranked[0].known?'Previous rankings are unavailable.':ranked.length?'Last Week shows your rank seven days ago. Arrows show places gained or lost. NEW means you were unranked then.':''}${waiting.length?' Players receive a rank after their first result this season.':''}</p>`:'<div class="empty">Players will appear here once they have registered.</div>';
 }
 
 function matchStatus(m){if(m.resolution==='freebie')return 'Unscored';if(m.resolution==='double_forfeit')return 'Double forfeit';if(m.status==='played_ahead'&&!countsInStandings(m))return 'Played ahead · counts in week '+m.week_number;if(countsInStandings(m))return 'Completed';return m.status==='scheduled'?'Scheduled':m.status==='missed'?'Awaiting admin decision':m.status;}
