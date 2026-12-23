@@ -2373,7 +2373,7 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 .power-title{display:flex;justify-content:space-between;align-items:center;color:#ffda85;padding:.4vh .7vw}
 .power-title b{color:#fffaee}
 .power-list{display:grid;grid-auto-rows:minmax(0,1fr);flex:1;gap:.75vh;min-height:0;max-height:57vh}
-.power-row{display:grid;grid-template-columns:8% minmax(0,1fr) 11% 11% 14% 13%;align-items:center;text-align:center}
+.power-row{display:grid;grid-template-columns:7% minmax(0,1fr) 11% 10% 10% 13% 12%;align-items:center;text-align:center}
 .power-row>:nth-child(2){text-align:left;padding-left:1vw}
 .power-labels{background:#17614b;color:#fff5dc;padding:1.25vh 0;border-bottom:2px solid #f2c564}
 .power-entry{background:linear-gradient(105deg,#1a5546,#0c352e);box-shadow:inset 0 1px #ffffff21}
@@ -2384,6 +2384,8 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 .power-entry .tv-standing-name:has(.standing-suspended){flex-direction:column;align-items:flex-start;gap:.3vh}
 .power-entry .tv-standing-text{max-width:100%}
 .power-entry .power-streak{width:78%;border-radius:.32vw;font-style:italic}
+.power-pct{color:#ffe09a;font-size:.91em}
+.power-entry>span:nth-child(3){font-size:.91em;white-space:nowrap}
 .power-old{color:#bfd6cc;font-size:.9em}
 .power-change{justify-self:center;width:85%;padding:.5vh 0;color:#c6dcd5;font-size:.88em}
 .power-change.gain{background:#114d36;color:#88ffb5}
@@ -2393,7 +2395,16 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 </style>
 <style>
 #standings .streak-col{text-align:center;white-space:nowrap}
-#standings .streak-mobile{display:none}
+#standings .win-pct{white-space:nowrap;font-weight:800}
+#standings .form-mobile{display:none}
+@media(max-width:650px){
+ #standings .win-pct{display:none}
+ #standings .form-mobile{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#365648;font-weight:700}
+}
+@media(min-width:651px) and (max-width:760px){
+ #standings .form-mobile{display:inline-flex}
+ #standings .form-mobile>span:first-child{display:none}
+}
 @media(max-width:760px){
  #standings .streak-col{display:none}
  #standings .streak-mobile{display:inline-block;text-align:center}
@@ -2962,8 +2973,8 @@ function renderStandings(){
  const waiting=profiles.filter(p=>!ids.has(p.id)).sort((a,b)=>a.display_name.localeCompare(b.display_name));
  const rows=[...ranked,...waiting.map(p=>({...p,rank:null,wins:0,losses:0,gameWins:0}))];
  $('standings').innerHTML=rows.length?`<div class="table-scroll"><table>
- <thead><tr><th>#</th><th class="shift-col" title="Rank change over seven days">7 days</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="streak-col">Streak</th><th class="num">Game wins</th></tr></thead>
- <tbody>${rows.map(p=>`<tr><td>${p.rank||'—'}</td><td class="shift-col">${standingsMovement(p)}</td><td><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}${p.run?`<span class="streak-mobile">${streakBadge(p)}</span>`:""}</div></td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="streak-col">${streakBadge(p)}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>
+ <thead><tr><th>#</th><th class="shift-col" title="Rank change over seven days">7 days</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="num win-pct" title="Matchup win percentage">Win %</th><th class="streak-col">Streak</th><th class="num">Game wins</th></tr></thead>
+ <tbody>${rows.map(p=>`<tr><td>${p.rank||'—'}</td><td class="shift-col">${standingsMovement(p)}</td><td><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}<span class="form-mobile"><span>${p.pct??"—"} win rate</span>${p.run?`<span class="streak-mobile">${streakBadge(p)}</span>`:""}</span></div></td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="num win-pct">${p.pct??"—"}</td><td class="streak-col">${streakBadge(p)}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>
  <p class="shift-note">${ranked.length?'W3 means three straight matchup wins. L2 means two straight losses. ':''}${ranked.length&&!ranked[0].known?'Previous rankings are unavailable.':ranked.length?'Arrows show places gained or lost in the past 7 days. NEW means a first ranking this week.':''}${waiting.length?' Players receive a rank after their first result this season.':''}</p>`:'<div class="empty">Players will appear here once they have registered.</div>';
 }
 
@@ -4483,12 +4494,12 @@ function tvPowerBoard(page){
  if(!rows)return '<div class="lb-tv-empty">Waiting for ranked results</div>';
  return `<div class="power-board">
  <div class="power-title"><span>${rows[0].known?'Movement over 7 days':'Previous ranks unavailable'}</span><b>${index+1} / ${pages.length}</b></div>
- <div class="power-row power-labels"><span>Rank</span><span>Player</span><span>W – L</span><span>Streak</span><span>Last week</span><span>Change</span></div>
+ <div class="power-row power-labels"><span>Rank</span><span>Player</span><span>W – L</span><span>Win %</span><span>Streak</span><span>Last week</span><span>Change</span></div>
  <div class="power-list">${rows.map((p,i)=>{
   const label=movementLabel(p);
   return `<div class="power-row power-entry" style="animation-delay:${i*65}ms">
     <b class="power-rank ${p.rank===1?'first':''}">${p.rank}</b><span class="tv-standing-name"><span class="tv-standing-text">${esc(p.display_name)}</span>${standingBadge(p)}</span>
-    <span>${p.wins} – ${p.losses}</span><b class="power-change power-streak ${p.run>0?'gain':p.run<0?'drop':''}">${p.form}</b><span class="power-old">${p.prior||'—'}</span>
+    <span>${p.wins} – ${p.losses}</span><span class="power-pct">${p.pct}</span><b class="power-change power-streak ${p.run>0?'gain':p.run<0?'drop':''}">${p.form}</b><span class="power-old">${p.prior||'—'}</span>
     <b class="power-change ${p.move>0?'gain':p.move<0?'drop':p.known&&!p.prior?'debut':''}">${label}</b></div>`;
  }).join('')}</div></div>`;
 }
