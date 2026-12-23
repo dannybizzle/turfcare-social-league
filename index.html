@@ -2388,6 +2388,12 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 @media(prefers-reduced-motion:no-preference){.power-entry{animation:deskIn .36s both}}
 </style>
 <style>
+#standings .streak-col{text-align:center;white-space:nowrap}
+#standings .streak-mobile{display:none}
+@media(max-width:760px){
+ #standings .streak-col{display:none}
+ #standings .streak-mobile{display:inline-block;text-align:center}
+}
 #standings .shift-col{text-align:center;white-space:nowrap;color:#52665f}
 #standings .rank-shift{display:inline-block;min-width:3.4em;padding:.25em .36em;border-radius:6px;font-weight:800;font-size:.9em;line-height:1.25}
 #standings .gain{background:#dff4e8;color:#08623f}
@@ -2924,14 +2930,37 @@ function standingsMovement(p){
  const hint=!p.known?'Previous rank unavailable':!p.prior?'New to the rankings':!p.move?'Unchanged over seven days':`${p.move>0?'Up':'Down'} ${Math.abs(p.move)} from rank ${p.prior} seven days ago`;
  return `<span class="rank-shift ${kind}" role="img" aria-label="${hint}" title="${hint}">${movementLabel(p)}</span>`;
 }
+function seasonForm(id,ranked){
+ const results=matchups.filter(m=>m.season_id===id&&rankedResult(m)).map(m=>{
+  const {a,b}=matchupScore(m),time=Date.parse(m.submitted_at||m.resolved_at);
+  return {m,a,b,time,winner:countsInStandings(m)&&a!==b?(a>b?m.player1_id:m.player2_id):null};
+ }).filter(r=>r.m.resolution==='double_forfeit'||(r.a+r.b===3&&r.winner!=null))
+ .sort((a,b)=>(b.time||0)-(a.time||0)||String(a.m.id).localeCompare(String(b.m.id)));
+ const finals=results.filter(r=>r.winner!=null&&r.time);
+ const players=ranked.map((p,i)=>{
+  const record=results.filter(({m})=>[m.player1_id,m.player2_id].includes(p.id));
+  let run=0;
+  for(const r of record){
+   if(!r.time||!record[0].time||(r.winner===p.id)!==(record[0].winner===p.id))break;
+   run+=r.winner===p.id?1:-1;
+  }
+  return {...p,rank:i+1,run,form:run?(run>0?'W':'L')+Math.abs(run):'—',pct:p.wins+p.losses?Math.round(100*p.wins/(p.wins+p.losses))+'%':'—'};
+ });
+ return {players,finals};
+}
+function streakBadge(p){
+ if(!p.run)return '—';
+ const n=Math.abs(p.run),label=n===1?(p.run>0?'Won last matchup':'Lost last matchup'):n+(p.run>0?' consecutive wins':' consecutive losses');
+ return `<span class="rank-shift ${p.run>0?'gain':'drop'}" role="img" aria-label="${label}" title="${label}">${p.form}</span>`;
+}
 function renderStandings(){
- const ranked=tvPowerPages().flat(),ids=new Set(ranked.map(p=>p.id));
+ const ranked=seasonForm(tvCurrentSeason()?.id,tvPowerPages().flat()).players,ids=new Set(ranked.map(p=>p.id));
  const waiting=profiles.filter(p=>!ids.has(p.id)).sort((a,b)=>a.display_name.localeCompare(b.display_name));
  const rows=[...ranked,...waiting.map(p=>({...p,rank:null,wins:0,losses:0,gameWins:0}))];
  $('standings').innerHTML=rows.length?`<div class="table-scroll"><table>
- <thead><tr><th>#</th><th class="shift-col" title="Rank change over seven days">7 days</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="num">Game wins</th></tr></thead>
- <tbody>${rows.map(p=>`<tr><td>${p.rank||'—'}</td><td class="shift-col">${standingsMovement(p)}</td><td><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}</div></td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>
- <p class="shift-note">${ranked.length&&!ranked[0].known?'Previous rankings are unavailable.':ranked.length?'Arrows show places gained or lost in the past 7 days. NEW means a first ranking this week.':''}${waiting.length?' Players receive a rank after their first result this season.':''}</p>`:'<div class="empty">Players will appear here once they have registered.</div>';
+ <thead><tr><th>#</th><th class="shift-col" title="Rank change over seven days">7 days</th><th>Player</th><th class="num">W</th><th class="num">L</th><th class="streak-col">Streak</th><th class="num">Game wins</th></tr></thead>
+ <tbody>${rows.map(p=>`<tr><td>${p.rank||'—'}</td><td class="shift-col">${standingsMovement(p)}</td><td><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}${p.run?`<span class="streak-mobile">${streakBadge(p)}</span>`:""}</div></td><td class="num">${p.wins}</td><td class="num">${p.losses}</td><td class="streak-col">${streakBadge(p)}</td><td class="num">${p.gameWins}</td></tr>`).join('')}</tbody></table></div>
+ <p class="shift-note">${ranked.length?'W3 means three straight matchup wins. L2 means two straight losses. ':''}${ranked.length&&!ranked[0].known?'Previous rankings are unavailable.':ranked.length?'Arrows show places gained or lost in the past 7 days. NEW means a first ranking this week.':''}${waiting.length?' Players receive a rank after their first result this season.':''}</p>`:'<div class="empty">Players will appear here once they have registered.</div>';
 }
 
 function matchStatus(m){if(m.resolution==='freebie')return 'Unscored';if(m.resolution==='double_forfeit')return 'Double forfeit';if(m.status==='played_ahead'&&!countsInStandings(m))return 'Played ahead · counts in week '+m.week_number;if(countsInStandings(m))return 'Completed';return m.status==='scheduled'?'Scheduled':m.status==='missed'?'Awaiting admin decision':m.status;}
@@ -4343,21 +4372,7 @@ const PRELAUNCH_CARD_DURATION_MS=45*1000;
 
 function deskStats(){
  const season=tvCurrentSeason(),id=season?.id,ranked=tvSeasonRankings(id);
- const results=matchups.filter(m=>m.season_id===id&&rankedResult(m)).map(m=>{
-  const {a,b}=matchupScore(m),time=Date.parse(m.submitted_at||m.resolved_at);
-  return {m,a,b,time,winner:countsInStandings(m)&&a!==b?(a>b?m.player1_id:m.player2_id):null};
- }).filter(r=>r.m.resolution==='double_forfeit'||(r.a+r.b===3&&r.winner!=null))
- .sort((a,b)=>(b.time||0)-(a.time||0)||String(a.m.id).localeCompare(String(b.m.id)));
- const finals=results.filter(r=>r.winner!=null&&r.time);
- const players=ranked.map((p,i)=>{
-  const record=results.filter(({m})=>[m.player1_id,m.player2_id].includes(p.id));
-  let run=0;
-  for(const r of record){
-   if(!r.time||!record[0].time||(r.winner===p.id)!==(record[0].winner===p.id))break;
-   run+=r.winner===p.id?1:-1;
-  }
-  return {...p,rank:i+1,run,form:run?(run>0?'W':'L')+Math.abs(run):'—',pct:p.wins+p.losses?Math.round(100*p.wins/(p.wins+p.losses))+'%':'—'};
- });
+ const {players,finals}=seasonForm(id,ranked);
  const hot=players.filter(p=>p.run>=2&&p.is_player!==false).sort((a,b)=>b.run-a.run);
  const open=tvSidebarMatchupPages().flat().filter(m=>inRollingWindow(m)&&[m.player1_id,m.player2_id].every(x=>profiles.find(p=>p.id===x)?.is_player===true));
  return {id,players,hot,open,finals};
