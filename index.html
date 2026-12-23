@@ -2647,10 +2647,10 @@ body:has(#v8-dialog[open]){overflow:hidden}
 .v8-line{text-align:center;gap:4px}
 .v8-line span{font-weight:600;color:#426456}
 .v8-line:nth-child(even){background:#edf2eb}
-#v8-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(175px,1fr) auto;gap:12px;align-items:end}
+#v8-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(180px,1fr) auto;gap:12px;align-items:end}
 #v8-filters label{min-width:0}
 #v8-clear{margin-bottom:6px}
-@media(max-width:900px){#v8-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){#v8-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #v8-filters label,#v8-dialog label{display:block;color:#143d2f;font-weight:700;margin:0}
 #v8-filters :is(input,select),#v8-dialog select{width:100%;min-width:0;margin:6px 0;font:500 16px/1.4 Manrope,Arial,sans-serif}
 #v8-count{font-size:14px;color:#52665f}
@@ -3641,13 +3641,22 @@ function matchesSubmissionDate(m,date){
  const t=correctionTime(m);
  return t!==null&&correctionDay.format(t)===date;
 }
-function v8Filter(rows,season,query,date){
- const q=query.trim().toLocaleLowerCase();
- return rows.filter(r=>(!season||r.m.season_id===season)&&matchesSubmissionDate(r.m,date)&&(!q||r.ids.some(id=>playerName(id).toLocaleLowerCase().includes(q))));
+function v8Filter(rows,season,query,date,opponent=''){
+ const normalize=name=>name.trim().toLocaleLowerCase();
+ const q=normalize(query),o=normalize(opponent);
+ const names=new Map();
+ for(const r of rows)for(const id of r.ids)if(!names.has(id))names.set(id,normalize(playerName(id)));
+ const known=new Set(names.values());
+ const matches=(id,term)=>!term||(q&&o&&known.has(term)?names.get(id)===term:names.get(id).includes(term));
+ return rows.filter(r=>{
+  if((season&&r.m.season_id!==season)||!matchesSubmissionDate(r.m,date))return false;
+  const [a,b]=r.ids;
+  return (matches(a,q)&&matches(b,o))||(matches(b,q)&&matches(a,o));
+ });
 }
 function v8Results(){
  if(!currentUserId||!$('v8-list'))return;
- const rows=v8Filter(v8Archive,$('v8-season').value,$('v8-search').value,$('v8-date').value);
+ const rows=v8Filter(v8Archive,$('v8-season').value,$('v8-search').value,$('v8-date').value,$('v8-opponent').value);
  $('v8-count').textContent=`${rows.length} ${rows.length===1?'result':'results'} · Newest submissions first`;
  $('v8-list').innerHTML=rows.slice(0,v8Limit).map(v8Result).join('')||'<p>No results match these filters.</p>';
  $('v8-more').hidden=rows.length<=v8Limit;
@@ -3694,6 +3703,8 @@ function v8Refresh(){
  }
  const news=$('v8-news');news.hidden=false;
  const markup=v8News(v8Data);if(news.dataset.snapshot!==markup){news.innerHTML=markup;news.dataset.snapshot=markup}
+ const resultNames=[...new Set(v8Archive.flatMap(r=>r.ids.map(id=>playerName(id))))].sort((a,b)=>a.localeCompare(b));
+ $('v8-names').innerHTML=resultNames.map(n=>`<option value="${esc(n)}"></option>`).join('');
  const filter=$('v8-season'),value=filter.value,options='<option value="">All seasons</option>'+seasons.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
  if(filter.dataset.snapshot!==options){filter.innerHTML=options;filter.dataset.snapshot=options;filter.value=seasons.some(s=>s.id===value)?value:''}
  v8Results();
@@ -3707,6 +3718,8 @@ function v8Clear(){
   if(id==='v8-news'||id==='v8-dash')el.hidden=true;
  }
  if($('v8-search'))$('v8-search').value='';
+ if($('v8-opponent'))$('v8-opponent').value='';
+ if($('v8-names'))$('v8-names').innerHTML='';
  if($('v8-date'))$('v8-date').value='';
 }
 function v8Open(html){
@@ -3737,8 +3750,8 @@ function v8Bind(){
   const people=v8DialogData.people;
   $('v8-history').innerHTML=v8Meetings(people.get(selectedProfileId),people.get(e.target.value));
  });
- $('v8-clear').onclick=()=>{for(const id of ['v8-season','v8-search','v8-date'])$(id).value='';v8Limit=12;v8Results()};
- for(const id of ['v8-season','v8-search','v8-date'])$(id).addEventListener(id==='v8-search'?'input':'change',()=>{v8Limit=12;v8Results()});
+ $('v8-clear').onclick=()=>{for(const id of ['v8-season','v8-search','v8-opponent','v8-date'])$(id).value='';v8Limit=12;v8Results()};
+ for(const id of ['v8-season','v8-search','v8-opponent','v8-date'])$(id).addEventListener((id==='v8-search'||id==='v8-opponent')?'input':'change',()=>{v8Limit=12;v8Results()});
  $('v8-more').onclick=()=>{v8Limit+=12;v8Results()};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();v8InstallPrompt=e;$('v8-install').hidden=false});
  $('v8-install').onclick=async()=>{
@@ -6907,7 +6920,7 @@ if (tsgInviteLink.isInvite) {
    h.append(small,h2,p);section.append(h);
   }
   pages[key].forEach(el=>section.appendChild(el));
-  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" placeholder="Player name" autocomplete="off"></label><label>Season<select id="v8-season"><option value="">All seasons</option></select></label><label>Submitted on (Calgary)<input type="date" id="v8-date"></label><button type="button" id="v8-clear" class="secondary">Clear filters</button></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
+  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" list="v8-names" placeholder="Player name" autocomplete="off"></label><label>Opponent<input type="search" id="v8-opponent" list="v8-names" placeholder="Any opponent" autocomplete="off"></label><datalist id="v8-names"></datalist><label>Season<select id="v8-season"><option value="">All seasons</option></select></label><label>Submitted on (Calgary)<input type="date" id="v8-date"></label><button type="button" id="v8-clear" class="secondary">Clear filters</button></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
   if(key==='home'){
    const news=document.createElement('section');news.id='v8-news';news.hidden=true;
    const facts=section.querySelector('.v6-facts');if(facts)facts.after(news);else section.prepend(news);
