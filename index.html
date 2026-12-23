@@ -2373,13 +2373,17 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 .power-title{display:flex;justify-content:space-between;align-items:center;color:#ffda85;padding:.4vh .7vw}
 .power-title b{color:#fffaee}
 .power-list{display:grid;grid-auto-rows:minmax(0,1fr);flex:1;gap:.75vh;min-height:0;max-height:57vh}
-.power-row{display:grid;grid-template-columns:10% minmax(0,1fr) 14% 16% 15%;align-items:center;text-align:center}
+.power-row{display:grid;grid-template-columns:8% minmax(0,1fr) 11% 11% 14% 13%;align-items:center;text-align:center}
 .power-row>:nth-child(2){text-align:left;padding-left:1vw}
 .power-labels{background:#17614b;color:#fff5dc;padding:1.25vh 0;border-bottom:2px solid #f2c564}
 .power-entry{background:linear-gradient(105deg,#1a5546,#0c352e);box-shadow:inset 0 1px #ffffff21}
 .power-entry:nth-child(even){background:linear-gradient(105deg,#134437,#092d26)}
 .power-rank{align-self:stretch;display:grid;place-items:center;background:#f9f0d9;color:#06271f;font-size:1.18em;font-style:italic;clip-path:polygon(0 0,100% 0,83% 100%,0 100%);padding-right:12%}
 .power-entry .power-rank.first{background:linear-gradient(120deg,#ffdf94,#e6af3d)}
+.power-labels{font-size:1.18vw;letter-spacing:.045em}
+.power-entry .tv-standing-name:has(.standing-suspended){flex-direction:column;align-items:flex-start;gap:.3vh}
+.power-entry .tv-standing-text{max-width:100%}
+.power-entry .power-streak{width:78%;border-radius:.32vw;font-style:italic}
 .power-old{color:#bfd6cc;font-size:.9em}
 .power-change{justify-self:center;width:85%;padding:.5vh 0;color:#c6dcd5;font-size:.88em}
 .power-change.gain{background:#114d36;color:#88ffb5}
@@ -2954,7 +2958,7 @@ function streakBadge(p){
  return `<span class="rank-shift ${p.run>0?'gain':'drop'}" role="img" aria-label="${label}" title="${label}">${p.form}</span>`;
 }
 function renderStandings(){
- const ranked=seasonForm(tvCurrentSeason()?.id,tvPowerPages().flat()).players,ids=new Set(ranked.map(p=>p.id));
+ const ranked=tvPowerPages().flat(),ids=new Set(ranked.map(p=>p.id));
  const waiting=profiles.filter(p=>!ids.has(p.id)).sort((a,b)=>a.display_name.localeCompare(b.display_name));
  const rows=[...ranked,...waiting.map(p=>({...p,rank:null,wins:0,losses:0,gameWins:0}))];
  $('standings').innerHTML=rows.length?`<div class="table-scroll"><table>
@@ -4466,7 +4470,7 @@ function tvPowerPages(now=Date.now()){
  const known=results.every(m=>Number.isFinite(stamp(m)));
  const before=known?rankMatchups(results.filter(m=>stamp(m)<=cutoff)).filter(p=>p.wins||p.losses||p.gameWins):[];
  const ranks=new Map(before.map((p,i)=>[p.id,i+1]));
- const rows=current.map((p,i)=>{
+ const rows=seasonForm(season.id,current).players.map((p,i)=>{
   const prior=ranks.get(p.id),rank=i+1;
   return {...p,rank,prior,known,move:prior?prior-rank:0};
  });
@@ -4479,12 +4483,12 @@ function tvPowerBoard(page){
  if(!rows)return '<div class="lb-tv-empty">Waiting for ranked results</div>';
  return `<div class="power-board">
  <div class="power-title"><span>${rows[0].known?'Movement over 7 days':'Previous ranks unavailable'}</span><b>${index+1} / ${pages.length}</b></div>
- <div class="power-row power-labels"><span>Rank</span><span>Player</span><span>W – L</span><span>Last week</span><span>Change</span></div>
+ <div class="power-row power-labels"><span>Rank</span><span>Player</span><span>W – L</span><span>Streak</span><span>Last week</span><span>Change</span></div>
  <div class="power-list">${rows.map((p,i)=>{
   const label=movementLabel(p);
   return `<div class="power-row power-entry" style="animation-delay:${i*65}ms">
     <b class="power-rank ${p.rank===1?'first':''}">${p.rank}</b><span class="tv-standing-name"><span class="tv-standing-text">${esc(p.display_name)}</span>${standingBadge(p)}</span>
-    <span>${p.wins} – ${p.losses}</span><span class="power-old">${p.prior||'—'}</span>
+    <span>${p.wins} – ${p.losses}</span><b class="power-change power-streak ${p.run>0?'gain':p.run<0?'drop':''}">${p.form}</b><span class="power-old">${p.prior||'—'}</span>
     <b class="power-change ${p.move>0?'gain':p.move<0?'drop':p.known&&!p.prior?'debut':''}">${label}</b></div>`;
  }).join('')}</div></div>`;
 }
