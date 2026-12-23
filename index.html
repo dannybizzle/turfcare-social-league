@@ -2101,6 +2101,7 @@ body:not(.display-mode) #page-home .home-sport-tile{border-radius:14px}
  body:not(.display-mode) #page-home .home-sport-tile:last-child{grid-column:1/-1}
 }
 #home .league-links{display:none}
+body:not(.display-mode) #tsg-v56c-menu a.tsg-admin-link:not([hidden]){background:#173d32;color:#fff5db;border-left:4px solid #d7b56d}
 body.tsg-v56g-guest:not(.display-mode) #home #tsg-v56g-login:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;border-radius:32px;padding:12px 24px;background:#d7b56d;color:#12382b;font:800 15px Manrope,Arial,sans-serif}
 #home .home-hero-content{min-width:0}
 #home .home-hero h1 em{text-shadow:none}
@@ -2112,7 +2113,13 @@ body.tsg-v56g-guest:not(.display-mode) #home #tsg-v56g-login:not([hidden]){displ
  #home .league-links a{white-space:nowrap;padding:12px 10px;background:none;box-shadow:none;border:none;color:#fffef9;font:700 14px/1.3 Manrope,Arial,sans-serif;text-decoration:none}
  #home .league-links a:is(:hover,[aria-current=page]){color:#efd095;text-decoration:underline;text-underline-offset:6px}
  #home .league-links a[data-page=player]{background:#d7b56d;color:#12382b;border-radius:25px;padding-inline:19px}
- #home .tsg-v56c-navigation{margin-left:0}
+ #home .tsg-v56c-navigation,body:not(.display-mode) #tsg-v56c-menu.home-nav-links{display:none!important}
+ #home .home-topbar{gap:16px}
+ #home .league-links a[data-page=admin]:not([hidden]){background:#fff5db;color:#12382b;border-radius:25px;padding-inline:19px;box-shadow:inset 0 0 0 1px #d7b56d}
+ #home .league-links a:is([data-page=admin],[data-page=player]):is(:hover,:focus-visible,[aria-current=page]){outline:2px solid #efd095;outline-offset:3px;text-decoration:none}
+ body:not(.display-mode) #home #tsg-top-auth{display:inline-flex!important;align-items:center;justify-content:center;background:transparent;color:#fff5db;border:1px solid #fff5db80;border-radius:25px;font-size:14px;cursor:pointer}
+ body:not(.display-mode) #home #tsg-top-auth:hover{background:#ffffff1f}
+
 }
 body.display-mode :is(.lb-tv-section-title,.lb-tv-side-title){font-family:Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#fffaf0}
 body.display-mode .lb-tv-side-head{color:#efd095;letter-spacing:.095em}
@@ -5856,7 +5863,7 @@ if (tsgInviteLink.isInvite) {
  if(signupPanel){pages.home=pages.home.filter(el=>el!==signupPanel);pages.home.splice(1,0,signupPanel);}
  const names={home:['WELCOME TO THE LEAGUE','Your league, without the clutter','Find the information you need in one tap.'],standings:['LEAGUE RESULTS','Standings & player stats','Rankings and individual sport results in one place.'],matchups:['YOUR RIVALS','Matchups','See who’s playing and which days are confirmed.'],rules:['THE RULEBOOK','League Rules','Friendly competition. Simple rules. Everybody welcome.'],player:['PLAYER ACCESS','My League','Sign in, organize your matches and report your results.'],admin:['LEAGUE MANAGEMENT','Administration','Manage seasons, schedules, players and scores.']};
  const tabs=document.createElement('div');tabs.className='tsg-page-tabs league-links';tabs.setAttribute('aria-label','Website pages');
- for(const [key,label] of [['home','Home'],['standings','Standings'],['matchups','Matchups'],['rules','League Rules'],['player','My League'],['admin','Administration']]){
+ for(const [key,label] of [['home','Home'],['standings','Standings'],['matchups','Matchups'],['rules','League Rules'],['player','My League'],['admin','Admin']]){
   const a=document.createElement('a');a.href='#page-'+key;a.textContent=label;a.dataset.page=key;tabs.appendChild(a);
  }
  document.querySelector('#home .tsg-v56c-navigation').before(tabs);
@@ -5955,7 +5962,7 @@ if (tsgInviteLink.isInvite) {
  title.append(caption,close);menu.append(title,authbox);document.body.append(menu);
  function isSignedIn(){return form.classList.contains('hidden');}
  function update(){toggle.textContent=isSignedIn()?'Sign out':'Sign in';if(isSignedIn())hide();}
- function place(){const anchor=document.getElementById('tsg-v56c-menu-button')||toggle;const r=anchor.getBoundingClientRect();menu.style.top=Math.max(8,Math.min(innerHeight-110,r.bottom+9))+'px';menu.style.right=Math.max(12,innerWidth-r.right)+'px';}
+ function place(){const anchor=toggle.getClientRects().length?toggle:document.getElementById('tsg-v56c-menu-button')||toggle;const r=anchor.getBoundingClientRect();menu.style.top=Math.max(8,Math.min(innerHeight-110,r.bottom+9))+'px';menu.style.right=Math.max(12,innerWidth-r.right)+'px';}
  function hide(){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}
  function show(){place();menu.hidden=false;toggle.setAttribute('aria-expanded','true');document.getElementById('email')?.focus();}
  toggle.addEventListener('click',()=>{if(isSignedIn()){signout.click();return;}menu.hidden?show():hide();});
@@ -6024,7 +6031,7 @@ if (tsgInviteLink.isInvite) {
    close();
  }
  btn.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;if(opening)position();btn.setAttribute('aria-expanded',String(opening));});
- window.addEventListener('resize',()=>{if(!menu.hidden)position();});
+ window.addEventListener('resize',()=>{if(!btn.getClientRects().length)close();else if(!menu.hidden)position();});
  window.addEventListener('scroll',()=>{if(!menu.hidden)position();},{passive:true});
  menu.addEventListener('click',e=>{if(e.target.closest('a'))close();});
  document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close();});
