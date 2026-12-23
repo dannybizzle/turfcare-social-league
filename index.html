@@ -2396,33 +2396,54 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 @media(prefers-reduced-motion:no-preference){.power-entry{animation:deskIn .36s both}}
 </style>
 <style>
-#page-standings .home-standings-grid{grid-template-columns:minmax(0,1fr)}
-#standings :is(th,td):not(:nth-child(2)){text-align:center;white-space:nowrap}
-#standings td:first-child,#standings .win-pct{font-weight:800}
-#standings .prior-col{color:#52665f}
-#standings .rank-shift{display:inline-block;min-width:3.4em;padding:.25em .36em;border-radius:6px;font-weight:800;font-size:.9em;line-height:1.25}
-#standings .gain{background:#dff4e8;color:#08623f}
-#standings .drop{background:#fce6e3;color:#a12926}
-#standings .debut{background:#f9edce;color:#74540b}
-#standings .shift-note{margin:14px 0 0;font-size:.84rem;line-height:1.5;color:#50665c}
-@media(max-width:840px){
+#page-standings .home-standings-grid{grid-template-columns:minmax(0,1fr);--board-font:'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+#page-standings .home-standings-grid>.panel{background:linear-gradient(120deg,#0a3329,#061f1a);border:1px solid #36594d;border-radius:12px;padding:0;overflow:hidden;box-shadow:0 8px 22px #072e231a}
+#page-standings .home-standings-grid>.panel>h3{margin:0;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 italic 24px/1 var(--board-font);letter-spacing:.025em;text-transform:uppercase;color:#092d26;background:linear-gradient(112deg,#f8d789,#e8b450 42%,#ffe9ab 42% 42.6%,#123e33 42.6% 43.2%,#dfb455 43.2% 43.7%,transparent 43.7%),repeating-linear-gradient(115deg,#ffffff09 0 2px,transparent 2px 8px)}
+#page-standings .home-standings-grid h3 small{color:#ffe09a;font:700 15px/1.1 var(--board-font);letter-spacing:.09em}
+#standings{padding:10px 14px 15px;color:#fffaf0}
+#standings table{border-collapse:separate;border-spacing:0 5px;width:100%;font:700 20px/1.15 var(--board-font);color:inherit}
+#standings :is(th,td){padding:12px 8px;text-align:center;white-space:nowrap;vertical-align:middle;border:0;color:inherit}
+#standings :is(th,td):nth-child(2){text-align:left;white-space:normal;padding-left:14px}
+#standings th{font:800 15px/1.15 var(--board-font);letter-spacing:.045em;text-transform:uppercase;color:#fff5dc;background:#17614b;border-bottom:2px solid #f2c564}
+#standings th:first-child{width:7%}
+#page-standings #standings tbody tr{background:linear-gradient(105deg,#1a5546,#0c352e);box-shadow:inset 0 1px #ffffff1c}
+#page-standings #standings tbody tr:nth-child(even){background:linear-gradient(105deg,#134437,#092d26)}
+#page-standings #standings tbody tr:is(:hover,:focus-within){background:linear-gradient(105deg,#216853,#104438)}
+#standings tbody td:first-child{background:#f9f0d9;color:#06271f;font:800 italic 24px/1 var(--board-font);clip-path:polygon(0 0,100% 0,83% 100%,0 100%);padding-right:16px}
+#standings tbody tr.league-leader td:first-child{background:linear-gradient(120deg,#ffdf94,#e6af3d)}
+#standings .standing-name .player-link{padding:0;min-height:0;background:transparent;color:#fffaf0;font:700 21px/1.15 var(--board-font);text-decoration:underline;text-decoration-color:#a6d5bf80;text-underline-offset:3px;text-decoration-thickness:1px;box-shadow:none}
+#standings .player-link:is(:hover,:focus-visible){color:#ffdf94;text-decoration-color:currentColor}
+#standings .player-link:focus-visible{outline:2px solid #ffdf94;outline-offset:3px}
+#standings td.win-pct{font-weight:800;color:#ffe09a}
+#standings td.prior-col{color:#bfd6cc}
+#standings .rank-shift{display:inline-block;min-width:2.8em;padding:.18em .32em;border-radius:4px;color:#c6dcd5;text-align:center;font:800 18px/1.15 var(--board-font)}
+#standings td:nth-child(5) .rank-shift{font-style:italic}
+#standings .gain{background:#104d36;color:#88ffb5}
+#standings .drop{background:#502629;color:#ffaba4}
+#standings .debut{color:#ffda85;letter-spacing:.065em}
+#standings .shift-note,#standings .empty{margin:9px 2px 0;font:500 13px/1.5 Manrope,Arial,sans-serif;color:#d0e2db}
+@media(max-width:960px){
  #standings table,#standings tbody{display:block;width:100%;min-width:0}
  #standings thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #standings tbody tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 0;border-bottom:1px solid var(--line)}
- #standings tbody td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;grid-column:span 2;min-width:0;padding:6px 1px;border:0;font-size:14px;line-height:1.2}
- #standings tbody td:first-child{grid-column:span 1}
- #standings tbody td:nth-child(2){grid-column:span 3;align-items:flex-start;padding-inline:4px}
- #standings tbody td:nth-child(n+5){margin-top:5px;border-top:1px solid #143c2b17}
- #standings tbody td::before{content:attr(data-stat);color:#50665c;font:700 clamp(10px,2.6vw,12px)/1.2 Manrope,Arial,sans-serif;white-space:nowrap}
+ #standings tbody tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:7px;border-top:1px solid #f2c56480}
+ #standings tbody td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;grid-column:span 2;min-width:0;padding:9px 1px;font-size:18px;line-height:1.15}
+ #standings tbody td:first-child{grid-column:span 1;padding:8px 8% 8px 0;font-size:21px}
+ #standings tbody td:nth-child(2){grid-column:span 3;align-items:flex-start;padding-inline:5px}
+ #standings tbody td:nth-child(n+5){background:#001c182b;border-top:1px solid #ffffff26}
+ #standings tbody td::before{content:attr(data-stat);color:#cae1d6;font:700 clamp(11px,2.9vw,14px)/1.1 var(--board-font);text-transform:uppercase;letter-spacing:.025em;white-space:nowrap}
+ #standings tbody td:first-child::before{color:#254838;letter-spacing:0}
  #standings .standing-name{min-width:0;max-width:100%;align-items:flex-start}
- #standings .standing-name .player-link{font-size:14px;padding:0}
+ #standings .standing-name .player-link{font-size:18px}
  #standings .standing-suspended{font-size:10px;padding:2px 4px}
- #standings .rank-shift{text-align:center}
+ #standings .rank-shift{font-size:16px}
 }
-@media(max-width:420px){
- #page-standings .home-standings-grid .panel{padding-inline:8px}
- #standings tbody td{font-size:13px}
- #standings .standing-name .player-link{font-size:13px}
+@media(max-width:520px){
+ #standings{padding:8px}
+ #page-standings .home-standings-grid>.panel>h3{font-size:clamp(14px,4.3vw,18px);padding:12px 9px;background:linear-gradient(112deg,#f8d789,#e8b450 59%,#ffe9ab 59% 60%,transparent 60%)}
+ #page-standings .home-standings-grid h3 small{font-size:clamp(10px,2.8vw,12px)}
+ #standings tbody td:first-child::before{content:'#'}
+ #standings tbody td:nth-child(n+5)::before{font-size:clamp(10px,2.8vw,12px)}
+ #standings .shift-note{font-size:12px}
 }
 </style>
 </head>
@@ -2443,7 +2464,7 @@ body.display-mode #tv-content-pane:has(.desk-feature){padding:0}
 </section>
 <section class="countdown" id="deadline-section"><div><h2>Time left to submit your matchup</h2><div id="deadline-label" class="muted">The weekly deadline will appear here once matchups are published.</div></div><div class="timer" id="timer"><div class="timebox"><strong>--</strong><span>Days</span></div><div class="timebox"><strong>--</strong><span>Hours</span></div><div class="timebox"><strong>--</strong><span>Minutes</span></div><div class="timebox"><strong>--</strong><span>Seconds</span></div></div></section>
 <div class="section-head" id="standings-section"><div><div class="eyebrow" style="color:var(--green2)">The leaderboard</div><h2>Overall standings</h2></div><span class="muted" id="season-label">Loading season…</span></div>
-<div class="grid home-standings-grid"><section class="panel"><h3>League table</h3><div id="standings"><div class="empty">Connecting to the league…</div></div></section></div>
+<div class="grid home-standings-grid"><section class="panel"><h3>Power Rankings <small>TSL Network</small></h3><div id="standings"><div class="empty">Connecting to the league…</div></div></section></div>
 <section id="tsg-potential-schedule" class="tsg-potential-schedule" hidden aria-label="Potential league schedule"><div class="tsg-potential-head"><div><span class="tsg-potential-eyebrow">REGISTRATION PREVIEW · NOT OFFICIAL</span><h2>Who might face whom?</h2><p>As players are approved, this potential draw updates automatically. Final matchups and sports are assigned when the official schedule is published.</p></div><span id="tsg-potential-count" class="tsg-potential-count"></span></div><div id="tsg-potential-content" class="tsg-potential-grid"></div></section>
 <div class="section-head" id="matchups-section"><div><div class="eyebrow" style="color:var(--green2)">Who's up next</div><h2>Active matchups</h2></div></div><section class="panel"><div id="matchups"><div class="empty">Loading matchups…</div></div><div id="tsg-live-projection" class="tsg-live-projection" aria-live="polite"></div></section>
 <div class="section-head" id="statistics-section"><div><div class="eyebrow" style="color:var(--green2)">Head-to-head</div><h2>Player statistics</h2></div></div>
@@ -2963,7 +2984,7 @@ function renderStandings(){
  const columns=['Rank','Player','W – L','Win %','Streak','Game Wins','Last Week','Change'];
  $('standings').innerHTML=rows.length?`<div class="table-scroll"><table aria-label="League standings">
  <thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
- <tbody>${rows.map(p=>`<tr>
+ <tbody>${rows.map(p=>`<tr${p.rank===1?' class="league-leader"':''}>
  <td data-stat="${columns[0]}">${p.rank||'—'}</td>
  <td data-stat="${columns[1]}"><div class="standing-name">${playerLink(p.id)}${standingBadge(p)}</div></td>
  <td data-stat="${columns[2]}">${p.wins} – ${p.losses}</td>
