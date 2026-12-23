@@ -2647,10 +2647,10 @@ body:has(#v8-dialog[open]){overflow:hidden}
 .v8-line{text-align:center;gap:4px}
 .v8-line span{font-weight:600;color:#426456}
 .v8-line:nth-child(even){background:#edf2eb}
-#v8-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(180px,1fr) auto;gap:12px;align-items:end}
+#v8-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end}
 #v8-filters label{min-width:0}
 #v8-clear{margin-bottom:6px}
-@media(max-width:1020px){#v8-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 #v8-filters label,#v8-dialog label{display:block;color:#143d2f;font-weight:700;margin:0}
 #v8-filters :is(input,select),#v8-dialog select{width:100%;min-width:0;margin:6px 0;font:500 16px/1.4 Manrope,Arial,sans-serif}
 #v8-record:not(:empty){background:var(--league-band);color:#fffaf0;margin-top:16px;padding:15px 8px;border-radius:12px;text-align:center;box-shadow:var(--league-lift)}
@@ -3519,12 +3519,14 @@ $('matchups').addEventListener('click',e=>{
 
 // V8: derive the player views from the same read-only season data as Power Rankings.
 function v8History(){
+ const activeId=activeResultsSeason(seasons)?.id;
+ if(!activeId)return [];
  const byGame=new Map();
  for(const g of games){
   if(!byGame.has(g.matchup_id))byGame.set(g.matchup_id,[]);
   byGame.get(g.matchup_id).push(g);
  }
- return matchups.filter(m=>!m.retired_at&&rankedResult(m)).map(m=>{
+ return matchups.filter(m=>m.season_id===activeId&&!m.retired_at&&rankedResult(m)).map(m=>{
   const both=m.resolution==='double_forfeit',ids=[m.player1_id,m.player2_id];
   const played=both?[]:(byGame.get(m.id)||[]).filter(g=>ids.includes(g.winner_id));
   const scores=ids.map(id=>played.filter(g=>g.winner_id===id).length);
@@ -3534,7 +3536,7 @@ function v8History(){
 }
 function v8Season(season,history){
  const rows=history.filter(r=>r.m.season_id===season?.id);
- const base=season?.id===tvCurrentSeason()?.id?tvPowerPages().flat():seasonForm(season?.id,tvSeasonRankings(season?.id)).players;
+ const base=season?tvPowerPages().flat():[];
  const people=new Map(profiles.map(p=>[p.id,{...p,wins:0,losses:0,gameWins:0,pct:'—',form:'—',best:0,run:0,comeback:false,sweep:false,king:false,results:[],sports:SPORTS.map(name=>({name,w:0,l:0}))}]));
  for(const p of base)Object.assign(people.get(p.id),p);
  // Reconstruct first place after each timestamp, grouping simultaneous submissions.
@@ -3635,7 +3637,7 @@ function v8Preview(m){
  return `<button type="button" class="v8-tape" data-v8-tape="${esc(m.id)}">Tale of the Tape <span aria-hidden="true">↗</span></button>`;
 }
 function v8Result(r){
- const name=i=>`<button type="button" class="${r.ids[i]===r.winner?'v8-gold':''}" data-profile-id="${esc(r.ids[i])}" data-v8-season="${esc(r.m.season_id)}">${esc(playerName(r.ids[i]))}</button>`;
+ const name=i=>`<button type="button" class="${r.ids[i]===r.winner?'v8-gold':''}" data-profile-id="${esc(r.ids[i])}">${esc(playerName(r.ids[i]))}</button>`;
  return `<article class="v8-result"><div class="v8-meta"><span>${esc(seasons.find(s=>s.id===r.m.season_id)?.name||'Season')}</span><span>${r.both?'Double forfeit':'Final'} · ${v8Date(r)}</span></div>
  <div class="v8-pair">${name(0)}<i>${r.both?'—':r.scores.join(' – ')}</i>${name(1)}</div>
  ${r.both?'<p>Both players recorded a loss.</p>':`<div class="v8-winners">${r.played.map(g=>`<div><small>${esc(g.discipline)}</small><b>${esc(playerName(g.winner_id))}</b></div>`).join('')}</div>`}</article>`;
@@ -3645,7 +3647,7 @@ function matchesSubmissionDate(m,date){
  const t=correctionTime(m);
  return t!==null&&correctionDay.format(t)===date;
 }
-function v8Filter(rows,season,query,date,opponent=''){
+function v8Filter(rows,query,opponent=''){
  const normalize=name=>name.trim().toLocaleLowerCase();
  const q=normalize(query),o=normalize(opponent);
  const names=new Map();
@@ -3653,7 +3655,6 @@ function v8Filter(rows,season,query,date,opponent=''){
  const known=new Set(names.values());
  const matches=(id,term)=>!term||(q&&o&&known.has(term)?names.get(id)===term:names.get(id).includes(term));
  return rows.filter(r=>{
-  if((season&&r.m.season_id!==season)||!matchesSubmissionDate(r.m,date))return false;
   const [a,b]=r.ids;
   return (matches(a,q)&&matches(b,o))||(matches(b,q)&&matches(a,o));
  });
@@ -3683,10 +3684,11 @@ function v8HeadToHead(rows,query,opponent){
 }
 function v8Results(){
  if(!currentUserId||!$('v8-list'))return;
- const rows=v8Filter(v8Archive,$('v8-season').value,$('v8-search').value,$('v8-date').value,$('v8-opponent').value);
- $('v8-record').innerHTML=v8HeadToHead(rows,$('v8-search').value,$('v8-opponent').value);
+ const active=activeResultsSeason(seasons);
+ const rows=v8Filter(v8Archive.filter(r=>active&&r.m.season_id===active.id),$('v8-search').value,$('v8-opponent').value);
+ $('v8-record').innerHTML=active?v8HeadToHead(rows,$('v8-search').value,$('v8-opponent').value):'';
  $('v8-count').textContent=`${rows.length} ${rows.length===1?'result':'results'} · Newest submissions first`;
- $('v8-list').innerHTML=rows.slice(0,v8Limit).map(v8Result).join('')||'<p>No results match these filters.</p>';
+ $('v8-list').innerHTML=rows.slice(0,v8Limit).map(v8Result).join('')||(!active?'<p>Results will appear when a season is active.</p>':!v8Archive.length?'<p>No results yet this season.</p>':'<p>No results match these players.</p>');
  $('v8-more').hidden=rows.length<=v8Limit;
 }
 function v8News(data){
@@ -3721,7 +3723,9 @@ function v8Reveal(root){
 }
 function v8Refresh(){
  if(!currentUserId||document.body.classList.contains('display-mode')||!$('v8-news'))return;
- v8Archive=v8History();v8Data=v8Season(tvCurrentSeason(),v8Archive);
+ const active=activeResultsSeason(seasons);
+ if(v8Data?.season?.id!==active?.id||v8DialogData&&v8DialogData.season?.id!==active?.id)v8Clear();
+ v8Archive=v8History();v8Data=v8Season(active,v8Archive);
  const me=v8Data.people.get(currentUserId);
  const dash=$('v8-dash');
  dash.hidden=!me;
@@ -3733,14 +3737,12 @@ function v8Refresh(){
  const markup=v8News(v8Data);if(news.dataset.snapshot!==markup){news.innerHTML=markup;news.dataset.snapshot=markup}
  const resultNames=[...new Set(v8Archive.flatMap(r=>r.ids.map(id=>playerName(id))))].sort((a,b)=>a.localeCompare(b));
  $('v8-names').innerHTML=resultNames.map(n=>`<option value="${esc(n)}"></option>`).join('');
- const filter=$('v8-season'),value=filter.value,options='<option value="">All seasons</option>'+seasons.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
- if(filter.dataset.snapshot!==options){filter.innerHTML=options;filter.dataset.snapshot=options;filter.value=seasons.some(s=>s.id===value)?value:''}
  v8Results();
 }
 function v8Clear(){
  v8Data=v8DialogData=selectedProfileId=null;v8Archive=[];v8Limit=12;
  $('v8-dialog')?.close();
- for(const id of ['v8-dash','v8-news','v8-list','v8-detail','v8-record','v8-count','v8-season']){
+ for(const id of ['v8-dash','v8-news','v8-list','v8-detail','v8-record','v8-count']){
   const el=$(id);if(!el)continue;
   el.replaceChildren();delete el.dataset.snapshot;
   if(id==='v8-news'||id==='v8-dash')el.hidden=true;
@@ -3748,7 +3750,7 @@ function v8Clear(){
  if($('v8-search'))$('v8-search').value='';
  if($('v8-opponent'))$('v8-opponent').value='';
  if($('v8-names'))$('v8-names').innerHTML='';
- if($('v8-date'))$('v8-date').value='';
+
 }
 function v8Open(html){
  const dialog=$('v8-dialog');
@@ -3766,7 +3768,8 @@ function v8Bind(){
   const b=e.target.closest('[data-profile-id],[data-v8-tape]');
   if(!b||!currentUserId)return;
   const m=b.dataset.v8Tape?matchups.find(x=>x.id===b.dataset.v8Tape):null;
-  const season=seasons.find(x=>x.id===(m?.season_id||b.dataset.v8Season))||tvCurrentSeason();
+  const season=activeResultsSeason(seasons);
+  if(b.dataset.v8Tape&&(!m||m.season_id!==season?.id))return;
   v8DialogData=v8Season(season,v8History());
   if(m)return v8Open(v8Tape(m,v8DialogData));
   selectedProfileId=b.dataset.profileId;
@@ -3778,8 +3781,8 @@ function v8Bind(){
   const people=v8DialogData.people;
   $('v8-history').innerHTML=v8Meetings(people.get(selectedProfileId),people.get(e.target.value));
  });
- $('v8-clear').onclick=()=>{for(const id of ['v8-season','v8-search','v8-opponent','v8-date'])$(id).value='';v8Limit=12;v8Results()};
- for(const id of ['v8-season','v8-search','v8-opponent','v8-date'])$(id).addEventListener((id==='v8-search'||id==='v8-opponent')?'input':'change',()=>{v8Limit=12;v8Results()});
+ $('v8-clear').onclick=()=>{for(const id of ['v8-search','v8-opponent'])$(id).value='';v8Limit=12;v8Results()};
+ for(const id of ['v8-search','v8-opponent'])$(id).addEventListener('input',()=>{v8Limit=12;v8Results()});
  $('v8-more').onclick=()=>{v8Limit+=12;v8Results()};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();v8InstallPrompt=e;$('v8-install').hidden=false});
  $('v8-install').onclick=async()=>{
@@ -3932,8 +3935,22 @@ $('tsg-report-form').addEventListener('submit',async e=>{
 });
 
 let graceWindows={};
+async function currentSeasonGames(rows,active){
+ const ids=rows.filter(m=>active&&m.season_id===active.id&&!m.retired_at).map(m=>m.id);
+ const queries=[];
+ for(let i=0;i<ids.length;i+=80)queries.push(client.from('games').select('id,matchup_id,discipline,winner_id').in('matchup_id',ids.slice(i,i+80)));
+ const batches=await Promise.all(queries);
+ return batches.find(x=>x.error)||{data:batches.flatMap(x=>x.data||[])};
+}
 async function loadPublic(){
- const [p,m,g,s,u,b,meet,grace]=await Promise.all([client.from('profiles').select('id,display_name,role,is_player,is_owner,is_approved'),client.from('matchups').select('id,season_id,week_number,player1_id,player2_id,deadline,status,submitted_by,submitted_at,resolution,resolved_at,retired_at'),client.from('games').select('id,matchup_id,discipline,winner_id'),client.from('seasons').select('id,name,starts_on,ends_on,status,registration_opens_on,registration_closes_on,draw_opt_in'),client.from('league_weekly_unavailability').select('season_id,week_number,player_id'),client.from('league_blackout_weeks').select('season_id,week_number,reason'),client.from('league_matchup_meetups').select('matchup_id,starts_at,proposed_by,confirmed_by,confirmed_at'),client.from('league_matchup_grace').select('matchup_id,original_deadline,grace_deadline')]);
+ const s=await client.from('seasons').select('id,name,starts_on,ends_on,status,registration_opens_on,registration_closes_on,draw_opt_in');
+ if(s.error)throw s.error;
+ const resultsSeason=activeResultsSeason(s.data||[]);
+ const adminView=isAdmin&&!document.body.classList.contains('display-mode');
+ const matchupQuery=client.from('matchups').select('id,season_id,week_number,player1_id,player2_id,deadline,status,submitted_by,submitted_at,resolution,resolved_at,retired_at');
+ const [p,m,u,b,meet,grace]=await Promise.all([client.from('profiles').select('id,display_name,role,is_player,is_owner,is_approved'),adminView?matchupQuery:resultsSeason?matchupQuery.eq('season_id',resultsSeason.id):{data:[]},client.from('league_weekly_unavailability').select('season_id,week_number,player_id'),client.from('league_blackout_weeks').select('season_id,week_number,reason'),client.from('league_matchup_meetups').select('matchup_id,starts_at,proposed_by,confirmed_by,confirmed_at'),client.from('league_matchup_grace').select('matchup_id,original_deadline,grace_deadline')]);
+ if(m.error)throw m.error;
+ const g=adminView?await client.from('games').select('id,matchup_id,discipline,winner_id'):await currentSeasonGames(m.data||[],resultsSeason);
  for(const r of [p,m,g,s,b])if(r.error)throw r.error;
  graceWindows=Object.fromEntries((grace.error?[]:grace.data||[]).map(x=>[x.matchup_id,x]));if(grace.error&&grace.error.code!=='42P01')console.warn('Grace period status:',grace.error.message);
  profiles=p.data||[];matchups=(m.data||[]).filter(x=>!x.retired_at);games=g.data||[];seasons=s.data||[];if(typeof window.tsgV57RefreshRegistration==='function')window.tsgV57RefreshRegistration();blackoutWeeks=b.data||[];weeklyUnavailable=u.error?[]:(u.data||[]);meetups=meet.error?[]:(meet.data||[]);if(meet.error&&meet.error.code!=='42P01')console.warn('Meetup schedule loading:',meet.error.message);
@@ -4984,7 +5001,7 @@ function deskFeature(d){
  const line=(label,x,y)=>`<div class="desk-line"><b>${x}</b><span>${label}</span><b>${y}</b></div>`;
  const date=appointmentFor(m.id);
  return `<div class="desk-feature">
- <div class="desk-cap">TSL NETWORK &nbsp; / &nbsp; ${date?.confirmed_at?'Confirmed · '+esc(meetupInputDate(date.starts_at)):esc(tvCurrentSeason().name)}</div>
+ <div class="desk-cap">TSL NETWORK &nbsp; / &nbsp; ${date?.confirmed_at?'Confirmed · '+esc(meetupInputDate(date.starts_at)):esc(tvCurrentSeason()?.name||'Current season')}</div>
  <div class="desk-pair">${name(m.player1_id)}<i>VS</i>${name(m.player2_id)}</div>
  <div class="desk-lines">${line('League rank',a.rank?'#'+a.rank:'—',b.rank?'#'+b.rank:'—')}${line('Record',a.wins+'–'+a.losses,b.wins+'–'+b.losses)}${line('Win rate',a.pct,b.pct)}${line('Streak',a.form,b.form)}</div>
  <div class="desk-events">${matchupGames(m).map(g=>esc(g.discipline)).join(' &nbsp; ◆ &nbsp; ')}</div></div>`;
@@ -5573,19 +5590,15 @@ function tvSportStats(sport){
  return tallies;
 }
 
-// V28: Real historical results from the most recently completed season are shown
-// between seasons. We never copy old results into a newly created season.
+function activeResultsSeason(list){
+ return list.filter(s=>s.status==='active').sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on))||String(b.id).localeCompare(String(a.id)))[0]||null;
+}
 function tvCurrentSeason(){
- const ordered=seasons.slice().sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on)));
- return ordered.find(s=>s.status==='active')||ordered.find(s=>s.status==='upcoming')||ordered[0]||null;
+ return activeResultsSeason(seasons)||seasons.filter(s=>s.status==='upcoming').sort((a,b)=>String(a.starts_on).localeCompare(String(b.starts_on)))[0]||null;
 }
 function tvSidebarSeason(){
- const current=tvCurrentSeason();
- if(!current)return null;
- const currentHasResults=matchups.some(m=>m.season_id===current.id&&(rankedResult(m)));
- if(currentHasResults)return {season:current,history:false};
- const historical=seasons.filter(s=>s.id!==current.id&&s.starts_on<current.starts_on&&matchups.some(m=>m.season_id===s.id&&(rankedResult(m)))).sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on)))[0];
- return {season:historical||current,history:!!historical};
+ const season=activeResultsSeason(seasons);
+ return season?{season,history:false}:null;
 }
 function tvSeasonRankings(seasonId){
  return rankMatchups(matchups.filter(m=>m.season_id===seasonId)).filter(p=>p.wins||p.losses||p.gameWins);
@@ -5872,7 +5885,8 @@ function renderLunchroom(){
 
 
  }else{
-  const finished=matchups.filter(m=>rankedResult(m)).sort((a,b)=>new Date(b.resolved_at||b.submitted_at||0)-new Date(a.resolved_at||a.submitted_at||0)).slice(0,4);
+  const activeId=activeResultsSeason(seasons)?.id;
+  const finished=matchups.filter(m=>m.season_id===activeId&&rankedResult(m)).sort((a,b)=>new Date(b.resolved_at||b.submitted_at||0)-new Date(a.resolved_at||a.submitted_at||0)).slice(0,4);
   html=`<div class="lb-tv-section-title">Recent results</div>${finished.length?finished.map(m=>`<div class="lb-tv-fixture"><div class="lb-tv-fixture-top"><span>FINAL</span><span>${esc(matchStatus(m))}</span></div><div class="lb-tv-fixture-names">${esc(playerName(m.player1_id))} <span class="lb-tv-versus">${m.resolution==='normal'?`${matchupScore(m).a} – ${matchupScore(m).b}`:'VS'}</span> ${esc(playerName(m.player2_id))}</div><div class="lb-tv-fixture-sports">${esc(matchupGames(m).map(g=>sportIcon[g.discipline]||g.discipline).join(' · '))}</div></div>`).join(''):'<div class="lb-tv-empty">Results will appear after the first matches.</div>'}`;
  }
  // Permanent overlay panes prevent YouTube from restarting at each weather break.
@@ -6924,7 +6938,7 @@ if (tsgInviteLink.isInvite) {
  // The QR code opens the homepage: show the existing registration form prominently.
  const signupPanel=pages.home.find(el=>el.id==='tsg-registration');
  if(signupPanel){pages.home=pages.home.filter(el=>el!==signupPanel);pages.home.splice(1,0,signupPanel);}
- const names={home:['WELCOME TO THE LEAGUE','Your league, without the clutter','Find the information you need in one tap.'],standings:['LEAGUE RESULTS','Standings & player stats','Rankings and individual sport results in one place.'],results:['TSL NETWORK','Results','Select a player to see their profile for that season.'],matchups:['YOUR RIVALS','Matchups','See who’s playing and which days are confirmed.'],rules:['THE RULEBOOK','League Rules','Friendly competition. Simple rules. Everybody welcome.'],player:['TURFCARE SOCIAL LEAGUE','My League',''],admin:['TURFCARE SOCIAL LEAGUE','Administration','']};
+ const names={home:['WELCOME TO THE LEAGUE','Your league, without the clutter','Find the information you need in one tap.'],standings:['LEAGUE RESULTS','Standings & player stats','Rankings and individual sport results in one place.'],results:['TSL NETWORK','Results','Search one player or compare two opponents this season.'],matchups:['YOUR RIVALS','Matchups','See who’s playing and which days are confirmed.'],rules:['THE RULEBOOK','League Rules','Friendly competition. Simple rules. Everybody welcome.'],player:['TURFCARE SOCIAL LEAGUE','My League',''],admin:['TURFCARE SOCIAL LEAGUE','Administration','']};
  const tabs=document.createElement('div');tabs.className='tsg-page-tabs league-links';tabs.setAttribute('aria-label','Website pages');
  for(const [key,label] of [['home','Home'],['standings','Standings'],['matchups','Matchups'],['results','Results'],['rules','League Rules'],['player','My League'],['admin','Admin']]){
   const a=document.createElement('a');a.href='#page-'+key;a.textContent=label;a.dataset.page=key;
@@ -6948,7 +6962,7 @@ if (tsgInviteLink.isInvite) {
    h.append(small,h2,p);section.append(h);
   }
   pages[key].forEach(el=>section.appendChild(el));
-  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" list="v8-names" placeholder="Player name" autocomplete="off"></label><label>Opponent<input type="search" id="v8-opponent" list="v8-names" placeholder="Any opponent" autocomplete="off"></label><datalist id="v8-names"></datalist><label>Season<select id="v8-season"><option value="">All seasons</option></select></label><label>Submitted on (Calgary)<input type="date" id="v8-date"></label><button type="button" id="v8-clear" class="secondary">Clear filters</button></div><div id="v8-record" role="status"></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
+  if(key==='results')section.insertAdjacentHTML('beforeend','<div id="v8-filters"><label>Find a player<input type="search" id="v8-search" list="v8-names" placeholder="Player name" autocomplete="off"></label><label>Opponent<input type="search" id="v8-opponent" list="v8-names" placeholder="Any opponent" autocomplete="off"></label><datalist id="v8-names"></datalist><button type="button" id="v8-clear" class="secondary">Clear filters</button></div><div id="v8-record" role="status"></div><p id="v8-count" role="status"></p><div id="v8-list"></div><button type="button" id="v8-more" hidden>Show more results</button>');
   if(key==='home'){
    const news=document.createElement('section');news.id='v8-news';news.hidden=true;
    const facts=section.querySelector('.v6-facts');if(facts)facts.after(news);else section.prepend(news);
